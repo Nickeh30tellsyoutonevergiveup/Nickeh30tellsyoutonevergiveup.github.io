@@ -139,6 +139,26 @@ a.btn.main{color:var(--bg)}
 .mlegend button{min-height:34px;padding:4px 12px 4px 10px;border-radius:999px;font-size:13px;font-weight:700;background:var(--card);border:1px solid var(--line);display:inline-flex;align-items:center;gap:7px}
 .mlegend button i{width:11px;height:11px;border-radius:50%;background:var(--c)}
 .mlegend button.off{opacity:.4;text-decoration:line-through}
+.emb{--s:24px;flex:none;display:inline-grid;place-items:center;width:var(--s);height:calc(var(--s)*1.1);padding:max(1.5px,calc(var(--s)*.05));background:var(--rc);clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);vertical-align:middle;margin-right:8px;transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.emb i{width:100%;height:100%;display:grid;place-items:center;clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);background:linear-gradient(140deg,color-mix(in srgb,var(--c) 85%,#fff),color-mix(in srgb,var(--c) 70%,#000))}
+.emb svg{width:56%;height:56%;fill:none;stroke:#fff;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 1px 1px rgb(0 0 0/.25))}
+.emb.gray{filter:grayscale(1);opacity:.55}
+.emb.big{margin:0 auto;display:grid;filter:drop-shadow(0 12px 24px color-mix(in srgb,var(--rc) 55%,transparent))}
+.emb.big svg{stroke-width:1.6}
+.emb.mini{margin-right:5px}
+.emb.spin{animation:embspin 1.1s .2s cubic-bezier(.2,.8,.2,1) both}
+@keyframes embspin{from{transform:rotate(-180deg) scale(.3);opacity:0}}
+.chip:hover .emb,.cr button:hover .emb,.others div:hover .emb{transform:rotate(-12deg) scale(1.15)}
+.chip{display:inline-flex;align-items:center;padding-left:9px}
+.match .emb.big{margin-bottom:10px}
+#mEmb:empty{display:none}
+.tilt{transition:transform .25s ease-out;transform-style:preserve-3d;will-change:transform}
+.dhead{display:flex;align-items:center;gap:16px;margin-bottom:10px}.dhead .emb.big{margin:0}.dhead h3{margin:0!important}
+#rvEmb .emb{margin-bottom:12px}
+.daily h3{display:flex;align-items:center}
+.vsw{position:relative;display:grid;place-items:center}.vsw .vs{position:absolute;right:-10px;bottom:-8px;width:30px;height:30px;font-size:11px}
+.others .on{display:inline-flex;align-items:center;flex-wrap:wrap;gap:2px}
+.cr button{display:flex!important;align-items:center;flex-wrap:wrap}.cr small{order:3;margin-left:auto!important}.cr .b2{order:4;flex-basis:100%}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -196,7 +216,7 @@ a.btn.main{color:var(--bg)}
     <button class="start alt sh" id="customBtn" data-t="customBtn">Custom test</button>
   </div>
   <div class="ctas" style="margin-top:14px"><button class="link" id="allBtn" data-t="allLink">See all ideologies →</button><button class="link dexlink" id="dexBtn"></button><button class="link" id="mapBtn" data-t="mapBtn">Political map</button></div>
-  <div class="card daily" id="daily"></div>
+  <div class="card daily tilt" id="daily"></div>
   <div class="stats">
     <div class="card"><b>11</b><span data-t="statCats">categories</span></div>
     <div class="card"><b id="valCount">0</b><span data-t="statVals">values</span></div>
@@ -289,7 +309,7 @@ a.btn.main{color:var(--bg)}
 </style>
 <section id="results" class="view">
   <h1 class="sm" data-t="resTitle">Your results</h1>
-  <div class="card match"><small data-t="closest">Closest match</small><b id="mName"></b><em class="tag" id="mGroup"></em><em class="rar" id="mRar"></em><em class="newb" id="mNew"></em><div class="pct" id="mPct"></div><div class="desc" id="mDesc"></div></div>
+  <div class="card match tilt"><span id="mEmb"></span><small data-t="closest">Closest match</small><b id="mName"></b><em class="tag" id="mGroup"></em><em class="rar" id="mRar"></em><em class="newb" id="mNew"></em><div class="pct" id="mPct"></div><div class="desc" id="mDesc"></div></div>
   <h2 data-t="yourVals">Your values</h2>
   <div class="vgrid" id="myVals"></div>
   <h2 data-t="others">Other close matches</h2>
@@ -388,7 +408,7 @@ dialog{max-height:88vh;overflow-y:auto}
   <button class="btn back" id="allBack" style="margin-top:36px" data-t="back">← Back</button>
 </section>
 <dialog id="dlg">
-  <h3 id="dName"></h3>
+  <div class="dhead"><span id="dEmb"></span><h3 id="dName"></h3></div>
   <em class="tag" id="dGroup"></em>
   <span class="pct" id="dPct"></span>
   <div class="dexinfo" id="dDex"></div>
@@ -432,6 +452,7 @@ dialog{max-height:88vh;overflow-y:auto}
 <!-- ============ REVEAL + TOASTS ============ -->
 <div id="reveal" role="dialog" aria-modal="true" aria-labelledby="rvName">
   <div class="rcard" id="rcard">
+    <span id="rvEmb"></span>
     <small id="rvLabel"></small>
     <h2 id="rvName"></h2>
     <div class="rvtags"><em class="tag" id="rvGroup"></em><em class="rar" id="rvRar"></em></div>
@@ -1097,7 +1118,7 @@ const IDEOLOGIES = [
 "Pekerism refers to Recep Peker (1889–1950), secretary-general of Turkey's ruling Republican People's Party in the 1930s and prime minister in 1946–1947. He was one of the most authoritarian figures of the single-party era and openly admired the mobilized one-party states of Italy and the Soviet Union.\n\nPeker wanted to fuse party and state completely, build a disciplined, uniform society around Kemalist principles and drive state-led industrialization. His hard line clashed with the move toward multiparty democracy after the Second World War, and he was forced out of office in 1947."],
 ["Ethnonationalist Kemalism","Third Position",["partocracy/guided_democracy","state_capitalism","industrialism","futurism","law_and_order","military_coup","irredentism","ethnic_nationalism","positivism","hypercentralism","protectionism"],
 "Ethnonationalist Kemalism is a strongly ethnic reading of Turkish nationalism carried out in Atatürk's name. It drew on 1930s theories that placed the Turks at the center of world history and civilization.\n\nSupporters stress Turkish ethnic identity, the unity of the state and suspicion of minorities and foreign powers, sometimes with pan-Turkic sympathies. It combines Kemalist secularism and modernization with a narrower, descent-based idea of the nation."],
-["Xishanism","Third Position",["autocracy/guided_democracy","state_socialism/state_capitalism","industrialism","progressive_conservatism","regimentalism/civic_paternalism","negotiated_transition","non_interventionism/world_federalism","cultural_nationalism","confucianism","centralism/municipalism","collective_distribution/progressive_taxation"],
+["Xishanism","Third Position",["autocracy","state_socialism/state_capitalism","industrialism","progressive_conservatism","regimentalism","negotiated_transition","non_interventionism","cultural_nationalism","confucianism","centralism","collective_distribution"],
 "Xishanism is the political, economic and moral philosophy of Yan Xishan, who ruled China's Shanxi province as its self-styled 'Model Governor' from the 1911 Xinhai Revolution until the Communist victory in 1949, and who spent his last decade in Taiwan writing on world order and social theory. He combined Neo-Confucian ethics with republicanism, rejected both capitalism and communism, and admired Japanese administrative and military models.\n\nIn Shanxi he built a stable, largely self-sufficient province insulated from warlord chaos: village self-government and militias, a Ten-Year Plan of state-led heavy industry, free schooling, campaigns against opium and foot-binding and wider rights for women. He taught four civic virtues, trustworthiness, integrity, ambition and altruism, and pursued welfare and communal labour ideas while keeping firm personal control. Historians variously describe his economy as provincial developmentalism, state socialism or state capitalism.\n\nWhile most warlords fought each other, Yan kept Shanxi out of most of the civil wars. In his final years in Taiwan he wrote on how to prevent war and build world unity, a vision historians have described as an anti-communist, anti-capitalist Confucian utopia.","#b5452e"],
 // =================== REACTIONARY ===================
 ["Volkism","Reactionary",["autocracy/aristocracy","agrarian_economy","appropriate_tech","radical_traditionalism","moral_legalism","restorationism","isolationism","romantic_nationalism/ethnic_nationalism","vitalism","regionalism","autarky"],
@@ -2388,6 +2409,10 @@ CATEGORIES.forEach(c => {
   }
 });
 const IDEOS = IDEOLOGIES.map(([n,g,v,d,c],i) => ({n, g, v: v.map(s => s.split('/')), d, c: c || autoColor(i)}));
+/* An ideology that lists several values in one category is "hedging", so each match there counts a bit less
+   (20% less per extra value). This keeps broad ideologies from winning too often. */
+const HEDGE = .2;
+const aff = (c, iv, u) => (iv.includes(u) ? 1 : iv.some(x => c.vals[x].f === c.vals[u].f) ? .5 : 0) * (1 - HEDGE * (iv.length - 1));
 const paras = d => d.split('\n\n').map(p => `<p>${esc(p)}</p>`).join('');
 
 /* ---------------- RARITY ----------------
@@ -2400,8 +2425,7 @@ const RUNS = 8000;
 (function computeRarity(){
   const keys = CATEGORIES.map(c => Object.keys(c.vals));
   const vIdx = keys.map(k => Object.fromEntries(k.map((v,j) => [v,j])));
-  const tab = IDEOS.map(id => CATEGORIES.map((c,i) => keys[i].map(v =>
-    id.v[i].includes(v) ? 1 : id.v[i].some(x => c.vals[x].f === c.vals[v].f) ? .5 : 0)));
+  const tab = IDEOS.map(id => CATEGORIES.map((c,i) => keys[i].map(v => aff(c, id.v[i], v))));
   let a = 20261220;
   const rnd = () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
   const hits = new Float64Array(IDEOS.length), pick = new Array(CATEGORIES.length);
@@ -2422,6 +2446,70 @@ const RUNS = 8000;
     IDEOS[j].tier = ti; IDEOS[j].odds = hits[j] ? Math.max(1, Math.round(RUNS / hits[j])) : 0;
   });
 })();
+/* ---------------- IDEOLOGY EMBLEMS ----------------
+   Every glyph is one SVG path (24×24), so it can be drawn both on the page and on the share-image canvas.
+   EMBLEM_RULES picks a glyph from the ideology's English name (first match wins);
+   otherwise the group's default glyph is used. Add your own rule to change an emblem. */
+const GLYPHS = {
+  crown:'M3 18h18M4 18 3 7l5 4 4-7 4 7 5-4-1 11',
+  cross:'M12 3v18M7 8h10',
+  leaf:'M5 19C5 10 10 4 20 4c0 10-6 15-15 15zM5 19l8-8',
+  wheat:'M12 21V7M12 7c-2-1-3-3-3-5 2 0 3 2 3 5zm0 0c2-1 3-3 3-5-2 0-3 2-3 5zM12 12c-2-1-4-2-4-5 2 0 4 2 4 5zm0 0c2-1 4-2 4-5-2 0-4 2-4 5zM12 17c-2-1-4-2-4-5 2 0 4 2 4 5zm0 0c2-1 4-2 4-5-2 0-4 2-4 5z',
+  anarchy:'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM7 19 12 5l5 14M8.6 14.5h6.8',
+  gear:'M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9 7 7M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1',
+  chip:'M8 8h8v8H8zM10 3v3M14 3v3M10 18v3M14 18v3M3 10h3M3 14h3M18 10h3M18 14h3',
+  bolt:'M13 2 4 14h7l-1 8 9-12h-7z',
+  rocket:'M12 2c4 3 5 7 5 11l-2 3H9l-2-3c0-4 1-8 5-11zM12 8.5a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3zM9 16l-3 4M15 16l3 4M12 17v4',
+  star:'M12 3l2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.6 6.6 19.5l1.2-6-4.5-4.2 6.1-.7z',
+  sword:'M20 4 9 15M20 4h-4M20 4v4M6 12l6 6M8 16l-4 4',
+  flag:'M5 21V4M5 4h12l-2 4 2 4H5',
+  shield:'M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z',
+  torch:'M9 10h6l-1 11h-4zM12 10c-2-2-2-4 0-7 2 3 2 5 0 7z',
+  rose:'M12 21v-8M12 13c-3 0-5-2-5-5 2-1 3-1 5 1 2-2 3-2 5-1 0 3-2 5-5 5zM12 16c-2-1-4-1-5 1M12 18c2-1 4-1 5 1',
+  megaphone:'M3 10v4h4l8 5V5L7 10zM18 9a4 4 0 0 1 0 6M7 14l1 6h3l-1-5',
+  eye:'M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12zM12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6z',
+  globe:'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z',
+  mountain:'M2 20 9 7l4 6 3-4 6 11zM7.6 9.6 9.5 12l2-1.5',
+  wave:'M2 9c2-2 4-2 6 0s4 2 6 0 4-2 6 0M2 15c2-2 4-2 6 0s4 2 6 0 4-2 6 0',
+  coin:'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM15 9c-.5-1-1.6-1.5-3-1.5-1.8 0-3 .9-3 2.2 0 3 6 1.6 6 4.6 0 1.3-1.2 2.2-3 2.2-1.4 0-2.5-.5-3-1.5M12 6v1.5M12 16.5V18',
+  scroll:'M7 4h11v13a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3v-1h11v1a3 3 0 0 0 3 3M7 4a3 3 0 0 0-3 3v1h3M10 8h5M10 12h5',
+  hands:'M2 12l4-4 4 2 3-2 4 1 5 3M2 12l5 5 2-1 2 2 2-1 2 2 2-2 5-5M9 10l3 3',
+  hourglass:'M6 3h12M6 21h12M7 3c0 5 10 5 10 9s-10 4-10 9M17 3c0 5-10 5-10 9s10 4 10 9',
+  column:'M3 21h18M12 3 3 7h18zM6 7v11M10 7v11M14 7v11M18 7v11M4 18h16',
+  book:'M4 5a2 2 0 0 1 2-2h14v16H6a2 2 0 0 0-2 2zM4 21a2 2 0 0 1 2-2h14',
+  scales:'M12 3v18M7 21h10M4 7h16M7 7l-3 7a3 3 0 0 0 6 0zM17 7l-3 7a3 3 0 0 0 6 0z',
+  key:'M8 10a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM11 11l9-9M17 5l2 2M15 7l2 2',
+  dove:'M3 13c4 1 7-1 9-5 1-2 3-4 6-4l3 1-3 2c0 6-4 11-11 11l-4 2 2-4c-1-1-2-2-2-3z',
+  sun:'M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4',
+  tree:'M12 22v-7M12 2 5 12h4l-3 4h12l-3-4h4z',
+  fist:'M7 11V6a1.5 1.5 0 0 1 3 0v4M10 10V5a1.5 1.5 0 0 1 3 0v5M13 10V6a1.5 1.5 0 0 1 3 0v5M16 11V8a1.5 1.5 0 0 1 3 0v6c0 4-3 7-7 7s-6-2-6-5v-3a1.5 1.5 0 0 1 3 0',
+  atom:'M12 11a1 1 0 1 0 0 2 1 1 0 0 0 0-2zM12 3c-2.5 0-4.5 4-4.5 9s2 9 4.5 9 4.5-4 4.5-9-2-9-4.5-9zM3.5 7.5c-1.2 2.2 2 6 6.4 8.5s8.9 3 10.2.5c1.2-2.2-2-6-6.4-8.5S4.8 5 3.5 7.5z',
+  castle:'M4 21V9h3v3h3V9h4v3h3V9h3v12zM10 21v-5h4v5M4 9V5M20 9V5',
+  spiral:'M12 12a1 1 0 1 1 1-1 3 3 0 0 1-3 3 4 4 0 0 1-4-4 6 6 0 0 1 6-6 7 7 0 0 1 7 7 8 8 0 0 1-8 8',
+  lock:'M5 11h14v10H5zM8 11V7a4 4 0 0 1 8 0v4',
+  people:'M9 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM17 11a2.5 2.5 0 1 0 0-5M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M15 14c3 0 6 2 6 6'
+};
+const EMBLEM_RULES = [
+  [/Xishanism|Helvet|Georg|Geo-|Geoan|Geolib/, 'mountain'], [/Aquarian/, 'wave'], [/Emporism/, 'coin'], [/Charterism/, 'scroll'],
+  [/Praesidism|Kemal|Radicalism/, 'column'], [/Concordism|Utopian|Fourier|Communal/, 'people'], [/Pactism|Mutualis|Solidar|Corporat/, 'hands'],
+  [/Mnemocracy|Optimate|Whigg/, 'hourglass'], [/Covenantal|Objectiv|Proutism|Thought/, 'book'], [/Custodian|Primitiv/, 'tree'], [/Collegial|Third Way|Centris|Meritocracy/, 'scales'],
+  [/Ingsoc|Fireman|One State|World State|Obliteration|Soylent|Cyberpunk|Burgundian|Gileadism/, 'eye'],
+  [/Fascis|Nazi|National-Socialism|Falang|Rexism|Legion|Strasser|Mosley|Sansepol|Integralism|Savinkov/, 'sword'],
+  [/Monarch|Absolutism|Carlis|Mladoross|Imperial Cult|Monarquia/, 'crown'], [/Feudal|Cameral|Serenissim/, 'castle'],
+  [/Cosmis/, 'rocket'], [/Accelera|Futurism|Landian/, 'bolt'], [/Technocra|Positiv/, 'atom'], [/Transhuman|Cyber|Pirate|Techno/, 'chip'],
+  [/Crypto/, 'lock'], [/Ego-|Egoism|Post-left|Insurrection|Nihil/, 'spiral'], [/Solarpunk/, 'sun'],
+  [/Gandhi|Christian Anarch|Catholic Worker/, 'dove'], [/Eco|Green|Deep Ecology/, 'leaf'],
+  [/Agrar|Ujamaa|Volk|Scythian|Distribut/, 'wheat'], [/Christian|Catholic|Clerical|Theocra/, 'cross'],
+  [/Syndical|Guild|Council|Platform|De Leon|Cybersyn|Cybernetic/, 'gear'],
+  [/Social Democracy|Nordic|Labour|Fabian|Democratic Socialism|Social Liberal|New Deal/, 'rose'],
+  [/Marx|Lenin|Stalin|Mao|Trotsk|Commun|Juche|Hoxha|Castro|Guevar|Bolshev|Tito|Deng|Bordig|Luxemb/, 'star'],
+  [/Anarch|Agoris|Autarch|Panarch|Avaritio/, 'anarchy'], [/Gaull|Conserv|Tory|Paleo|Fusion|Neocon|Putin|Autocracy/, 'shield'],
+  [/Populism|Peron|Longism|Yang/, 'megaphone'], [/Atlantic|Davos|World|Federal|Cosmopolitan|Internation/, 'globe'],
+  [/Liberal|Libertarian|Minarch|Ordolib|American Model/, 'torch'], [/Capital|Market/, 'coin'], [/National|Nationalism|Revolutionary/, 'flag']
+];
+const GROUP_GLYPH = {"Third Position":'flag', "Reactionary":'castle', "Conservative":'shield', "Centrist":'scales', "Centre-Left":'rose', "Liberal":'torch', "Socialist":'fist', "Marxist":'star', "Left-Libertarian":'fist', "Centre-Libertarian":'hands', "Right-Libertarian":'torch', "Left-Anarchist":'anarchy', "Centre-Anarchist":'anarchy', "Right-Anarchist":'coin', "Accelerationist":'bolt', "Dystopian":'eye', "Fictional":'scroll'};
+IDEOS.forEach(id => { const r = EMBLEM_RULES.find(([re]) => re.test(id.n)); id.gl = r ? r[1] : (GROUP_GLYPH[id.g] || 'star'); });
+const emblem = (id, size, cls) => `<span class="emb ${cls || ''}" style="--c:${id.c};--rc:${TIERS[id.tier].c};--s:${size}px" aria-hidden="true"><i><svg viewBox="0 0 24 24"><path d="${GLYPHS[id.gl]}"/></svg></i></span>`;
 const rarHTML = id => `<em class="rar t${id.tier}" style="--rc:${TIERS[id.tier].c}">${'★'.repeat(id.tier+1)} ${esc(TIER_NAME[LANG][id.tier])}</em>`;
 
 /* ---------------- COLLECTION & ACHIEVEMENTS ---------------- */
@@ -2575,7 +2663,7 @@ function renderDaily(){
   const id = dailyIdeo(), i = IDEOS.indexOf(id), d = new Date(), done = dex.daily && dex.daily[todayKey()];
   $('daily').style.setProperty('--k', id.c);
   $('daily').innerHTML = `<div class="dd"><span><b>${d.getDate()}</b>${esc(d.toLocaleDateString(LANG === 'ru' ? 'ru-RU' : 'en-US', {month:'short'}).replace('.','').toUpperCase())}</span></div>
-    <div><small>${esc(t('dailyTitle'))}</small><h3>${esc(iName(id))}</h3>
+    <div><small>${esc(t('dailyTitle'))}</small><h3>${emblem(id, 34)}${esc(iName(id))}</h3>
     <div class="tags"><em class="tag" style="background:${IDEOLOGY_GROUPS[id.g]}">${esc(gName(id.g))}</em>${rarHTML(id)}</div>
     <p>${esc(firstSentence(iDesc(id)))}</p>
     <div class="row"><button class="btn sh" data-i="${i}">${esc(t('readMore'))}</button><span class="st ${done ? 'ok' : ''}">${esc(t(done ? 'dailyFound' : 'dailyChallenge'))}</span></div></div>`;
@@ -2635,6 +2723,7 @@ function showReveal(id, pct, isNew){
   $('rcard').style.setProperty('--rc', col);
   $('rcard').style.animation = 'none'; void $('rcard').offsetWidth; $('rcard').style.animation = '';
   $('rvLabel').textContent = isNew ? t('revealNew') : t('revealAgain');
+  $('rvEmb').innerHTML = emblem(id, 120, 'big spin');
   $('rvName').textContent = iName(id);
   $('rvGroup').textContent = gName(id.g); $('rvGroup').style.background = IDEOLOGY_GROUPS[id.g];
   $('rvRar').outerHTML = rarHTML(id).replace('<em class="rar', '<em id="rvRar" class="rar');
@@ -2698,9 +2787,8 @@ function score(ideo){
     const u = answers[c.id]; if (!u || !c.vals[u]) return;
     n++;
     const iv = ideo.v[i];
-    if (iv.includes(u)) { s += 1; m[i] = 2; }
-    else if (iv.some(x => c.vals[x].f === c.vals[u].f)) { s += .5; m[i] = 1; }
-    else m[i] = 0;
+    s += aff(c, iv, u);
+    m[i] = iv.includes(u) ? 2 : iv.some(x => c.vals[x].f === c.vals[u].f) ? 1 : 0;
   });
   return {pct: n ? Math.round(s/n*100) : 0, m, cnt: n};
 }
@@ -2711,7 +2799,7 @@ const answeredCount = () => CATEGORIES.filter(c => answers[c.id] && c.vals[answe
 let lastNew = null;
 function renderResults(keepScroll, fresh){
   if (!answeredCount()){
-    $('mName').textContent = t('noAnswers');
+    $('mName').textContent = t('noAnswers'); $('mEmb').innerHTML = '';
     $('mGroup').style.display = 'none'; $('mPct').textContent = '';
     $('mDesc').innerHTML = `<p>${esc(t('noAnswersText'))}</p>`;
     $('myVals').innerHTML = ''; $('others').innerHTML = '';
@@ -2723,6 +2811,7 @@ function renderResults(keepScroll, fresh){
   if (fresh){ isNew = unlock(top, top.pct, 'quiz'); lastNew = isNew ? top.n : null; isDaily = markDaily(IDEOS[top.i]); }
   $('mRar').outerHTML = rarHTML(top).replace('<em class="rar', '<em id="mRar" class="rar');
   $('mNew').textContent = lastNew === top.n ? t('newTag') : '';
+  $('mEmb').innerHTML = emblem(top, 96, 'big');
   $('mName').textContent = iName(top);
   $('mName').style.setProperty('--c', top.c);
   $('mGroup').style.display = ''; $('mGroup').textContent = gName(top.g);
@@ -2736,12 +2825,12 @@ function renderResults(keepScroll, fresh){
     return `<div class="card vc" style="border-top:5px solid ${c.vals[u].c}"><small><span>${icon(c)}${esc(cName(c))}</span>${mk}</small><b>${esc(vName(c,u))}</b><p>${esc(vDesc(c,u))}</p></div>`;
   }).join('');
   $('others').innerHTML = r.slice(1,9).map(o =>
-    `<div class="card" data-i="${o.i}" style="border-left:6px solid ${o.c};cursor:pointer"><span class="on">${esc(iName(o))} <i style="background:${IDEOLOGY_GROUPS[o.g]}">${esc(gName(o.g))}</i></span><span>${esc(t('match',{p:o.pct}))}</span></div>`).join('');
+    `<div class="card" data-i="${o.i}" style="border-left:6px solid ${o.c};cursor:pointer"><span class="on">${emblem(o, 30)}${esc(iName(o))} <i style="background:${IDEOLOGY_GROUPS[o.g]}">${esc(gName(o.g))}</i></span><span>${esc(t('match',{p:o.pct}))}</span></div>`).join('');
   show('results', keepScroll);
   const minP = r[r.length-1].pct, lows = r.filter(x => x.pct === minP);
   const seed = Object.values(answers).join('').split('').reduce((a,ch) => a + ch.charCodeAt(0), 0);
   const opp = lows[seed % lows.length];
-  $('rival').innerHTML = `<div class="card rival" data-i="${opp.i}" style="--k:${opp.c}"><span class="vs">VS</span><div><b>${esc(iName(opp))}</b><em class="tag" style="background:${IDEOLOGY_GROUPS[opp.g]}">${esc(gName(opp.g))}</em><p>${esc(firstSentence(iDesc(opp)))}</p></div><span class="pc">${esc(t('match',{p:opp.pct}))}</span></div>`;
+  $('rival').innerHTML = `<div class="card rival" data-i="${opp.i}" style="--k:${opp.c}"><span class="vsw">${emblem(opp, 56)}<span class="vs">VS</span></span><div><b>${esc(iName(opp))}</b><em class="tag" style="background:${IDEOLOGY_GROUPS[opp.g]}">${esc(gName(opp.g))}</em><p>${esc(firstSentence(iDesc(opp)))}</p></div><span class="pc">${esc(t('match',{p:opp.pct}))}</span></div>`;
   if (fresh){ showReveal(top, top.pct, isNew); checkAch({via:'quiz', pct: top.pct, daily: isDaily}, 1600); }
 }
 
@@ -2758,7 +2847,7 @@ function drawList(){
     const tot = IDEOS.filter(x => x.g===g), got = tot.filter(x => dex.found[x.n]).length;
     if (!list.length) return '';
     return `<h2 class="gh"><span style="background:${IDEOLOGY_GROUPS[g]};color:${IDEOLOGY_GROUPS[g]}"></span>${esc(gName(g))} <em>${got}/${tot.length}</em></h2>
-      <div class="chips">${list.map(({id,i}) => `<button class="chip sh ${dex.found[id.n] ? '' : 'locked'}" data-i="${i}" style="--c:${id.c}">${dex.found[id.n] ? '' : '🔒 '}${esc(iName(id))}${dex.found[id.n] ? `<i class="rd" style="--rc:${TIERS[id.tier].c}" title="${esc(TIER_NAME[LANG][id.tier])}"></i>` : ''}</button>`).join('')}</div>`;
+      <div class="chips">${list.map(({id,i}) => `<button class="chip sh ${dex.found[id.n] ? '' : 'locked'}" data-i="${i}" style="--c:${id.c}">${emblem(id, 22, dex.found[id.n] ? '' : 'gray')}${esc(iName(id))}${dex.found[id.n] ? `<i class="rd" style="--rc:${TIERS[id.tier].c}" title="${esc(TIER_NAME[LANG][id.tier])}"></i>` : ''}</button>`).join('')}</div>`;
   }).join('');
   $('allList').innerHTML = html || `<p class="none">${esc(t('noSearch'))}</p>`;
 }
@@ -2768,6 +2857,7 @@ function openIdeo(i){
   openIdx = i;
   const id = IDEOS[i], sc = score(id), inCustom = document.querySelector('.view.on').id === 'custom';
   const cs = inCustom ? customScore(id) : null, has = !inCustom && answeredCount() > 0;
+  $('dEmb').innerHTML = emblem(id, 64, 'big');
   $('dName').textContent = iName(id);
   $('dName').style.setProperty('--c', id.c);
   $('dGroup').textContent = gName(id.g);
@@ -2789,7 +2879,7 @@ function openIdeo(i){
   }).join('');
   const sims = IDEOS.map((o,j) => ({o, j, s: j === i ? -1 : simIdeo(id, o)}));
   const rel = sims.filter(x => x.j !== i).sort((a,b) => b.s - a.s || a.o.n.localeCompare(b.o.n));
-  const btn = x => `<button data-i="${x.j}" style="--c:${x.o.c}">${esc(iName(x.o))}<em>${Math.round(x.s*100)}%</em></button>`;
+  const btn = x => `<button data-i="${x.j}" style="--c:${x.o.c}">${emblem(x.o, 18, 'mini')}${esc(iName(x.o))}<em>${Math.round(x.s*100)}%</em></button>`;
   $('dRel').innerHTML = `<div><span>${esc(t('relatives'))}</span><span>${rel.slice(0,5).map(btn).join('')}</span></div>
     <div><span>${esc(t('rivals'))}</span><span>${rel.slice(-5).reverse().map(btn).join('')}</span></div>`;
   if (!$('dlg').open){ $('dlg').showModal(); }
@@ -2811,10 +2901,10 @@ function customScore(ideo){
   for (const {c, i, v, r} of picks()){
     const w = (r - 5) / 5; if (!w) continue;
     const iv = ideo.v[i];
-    const aff = iv.includes(v) ? 1 : iv.some(x => c.vals[x].f === c.vals[v].f) ? .5 : 0;
-    num += Math.abs(w) * (w > 0 ? aff : 1 - aff);
+    const raw = iv.includes(v) ? 1 : iv.some(x => c.vals[x].f === c.vals[v].f) ? .5 : 0;
+    num += Math.abs(w) * (w > 0 ? aff(c, iv, v) : 1 - raw);
     den += Math.abs(w);
-    if (w > 0 && aff === 1) exact++;
+    if (w > 0 && raw === 1) exact++;
   }
   return {pct: den ? Math.round(num/den*100) : null, exact};
 }
@@ -2828,7 +2918,7 @@ function drawCustomResults(){
   $('cClaim').disabled = r[0].pct === null; $('cClaim').style.opacity = r[0].pct === null ? .5 : 1;
   if (r[0].pct === null){ $('cRes').innerHTML = `<p class="chint">${esc(t('customEmpty'))}</p>`; return; }
   $('cRes').innerHTML = `<div class="cr">${r.slice(0,10).map(o =>
-    `<button data-i="${o.i}" style="--c:${o.id.c}"><small>${o.pct}%</small>${esc(iName(o.id))}<span class="b2"><i style="width:${o.pct}%"></i></span></button>`).join('')}</div>`;
+    `<button data-i="${o.i}" style="--c:${o.id.c}"><small>${o.pct}%</small>${emblem(o.id, 22)}${esc(iName(o.id))}<span class="b2"><i style="width:${o.pct}%"></i></span></button>`).join('')}</div>`;
 }
 function rowHTML(c, v, r){
   return `<div class="rrow" data-c="${c.id}" data-v="${v}">
@@ -2995,6 +3085,11 @@ async function makeShare(){
   const pw = cx.measureText(top.pct + '%').width;
   cx.fillStyle = '#9aa0b2'; cx.font = '700 24px "Plus Jakarta Sans", system-ui, sans-serif'; cx.fillText(t('match', {p: top.pct}).replace(/\d+%/, '').trim(), 60 + pw + 16, y + 112);
   cx.fillText(t('collectionN', {f: foundCount(), n: IDEOS.length}), 60, 580);
+  const hex = (x0, y0, r) => { cx.beginPath(); for (let a = 0; a < 6; a++){ const an = Math.PI/3*a - Math.PI/2; cx[a ? 'lineTo' : 'moveTo'](x0 + r*Math.cos(an), y0 + r*Math.sin(an)); } cx.closePath(); };
+  const ex = 525, ey = 470;
+  hex(ex, ey, 74); cx.fillStyle = col; cx.fill();
+  hex(ex, ey, 68); const eg = cx.createLinearGradient(ex-68, ey-68, ex+68, ey+68); eg.addColorStop(0, top.c); eg.addColorStop(1, '#111'); cx.fillStyle = top.c; cx.fill(); cx.fillStyle = eg; cx.globalAlpha = .45; cx.fill(); cx.globalAlpha = 1;
+  cx.save(); cx.translate(ex - 36, ey - 36); cx.scale(3, 3); cx.strokeStyle = '#fff'; cx.lineWidth = 1.7; cx.lineCap = 'round'; cx.lineJoin = 'round'; cx.stroke(new Path2D(GLYPHS[top.gl])); cx.restore();
   rr(cx, 640, 40, 520, 550, 28); cx.fillStyle = 'rgba(255,255,255,.06)'; cx.fill(); cx.strokeStyle = 'rgba(255,255,255,.1)'; cx.lineWidth = 2; cx.stroke();
   cx.fillStyle = '#9aa0b2'; cx.font = '900 18px "Plus Jakarta Sans", system-ui, sans-serif'; cx.fillText(t('shareVals'), 670, 82);
   CATEGORIES.forEach((c,k) => {
@@ -3097,12 +3192,18 @@ $('search').addEventListener('input', drawList);
 $('dClose').onclick = () => $('dlg').close();
 $('dlg').onclick = e => { if (e.target === $('dlg')) $('dlg').close(); };
 $('dlg').addEventListener('close', () => { openIdx = null; });
+document.addEventListener('pointerout', e => { const tl = e.target.closest && e.target.closest('.tilt'); if (tl && !tl.contains(e.relatedTarget)) tl.style.transform = ''; });
 $('copyBtn').onclick = async () => {
   try { await navigator.clipboard.writeText(copyText()); $('copyBtn').textContent = t('copied'); }
   catch(e){ $('copyBtn').textContent = t('copyFail'); }
   setTimeout(() => $('copyBtn').textContent = t('copy'), 1500);
 };
 document.addEventListener('pointermove', e => {
+  const tl = e.target.closest && e.target.closest('.tilt');
+  if (tl && !matchMedia('(prefers-reduced-motion: reduce)').matches){
+    const r = tl.getBoundingClientRect(), px = (e.clientX - r.left) / r.width - .5, py = (e.clientY - r.top) / r.height - .5;
+    tl.style.transform = `perspective(900px) rotateX(${(-py*5).toFixed(2)}deg) rotateY(${(px*7).toFixed(2)}deg)`;
+  }
   const c = e.target.closest && e.target.closest('.card');
   if (!c) return;
   const r = c.getBoundingClientRect();
