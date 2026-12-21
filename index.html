@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<meta name="referrer" content="no-referrer">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Hexavalues</title>
@@ -142,7 +143,13 @@ a.btn.main{color:var(--bg)}
 .emb{--s:24px;flex:none;display:inline-grid;place-items:center;width:var(--s);height:calc(var(--s)*1.1);padding:max(1.5px,calc(var(--s)*.05));background:var(--rc);clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);vertical-align:middle;margin-right:8px;transition:transform .35s cubic-bezier(.2,.8,.2,1)}
 .emb i{width:100%;height:100%;display:grid;place-items:center;clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);background:linear-gradient(140deg,color-mix(in srgb,var(--c) 85%,#fff),color-mix(in srgb,var(--c) 70%,#000))}
 .emb svg{width:56%;height:56%;fill:none;stroke:#fff;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 1px 1px rgb(0 0 0/.25))}
-.emb.gray{filter:grayscale(1);opacity:.55}
+.emb.gray{filter:saturate(.6) brightness(.95);opacity:.7}
+.emb.flag{width:calc(var(--s)*1.3);height:calc(var(--s)*.87);padding:max(1.5px,calc(var(--s)*.05));clip-path:none;border-radius:calc(var(--s)*.14);background:var(--rc);box-shadow:0 2px 6px -2px rgb(0 0 0/.35)}
+.emb.flag svg{width:100%;height:100%;display:block;border-radius:calc(var(--s)*.1);filter:none;stroke:none}
+.emb.flag.big{box-shadow:0 14px 30px -12px var(--rc),0 0 0 4px color-mix(in srgb,var(--rc) 22%,transparent)}
+.emb.flag.spin{animation:flagin 1.1s .2s cubic-bezier(.2,.8,.2,1) both}
+@keyframes flagin{0%{transform:perspective(500px) rotateY(-90deg) scale(.4);opacity:0}60%{transform:perspective(500px) rotateY(12deg) scale(1.05);opacity:1}100%{transform:none}}
+.chip:hover .emb.flag,.cr button:hover .emb.flag,.others div:hover .emb.flag{transform:rotate(-6deg) scale(1.12)}
 .emb.big{margin:0 auto;display:grid;filter:drop-shadow(0 12px 24px color-mix(in srgb,var(--rc) 55%,transparent))}
 .emb.big svg{stroke-width:1.6}
 .emb.mini{margin-right:5px}
@@ -164,7 +171,7 @@ a.btn.main{color:var(--bg)}
 </head>
 <body>
 <div class="aura"><i></i><i></i><i></i></div>
-<div class="lang" role="group" aria-label="Language"><button id="sndBtn" class="snd" aria-pressed="false"></button><button data-lang="en">EN</button><button data-lang="ru">RU</button></div>
+<div class="lang" role="group" aria-label="Language"><button id="themeBtn" class="snd"></button><button id="sndBtn" class="snd" aria-pressed="false"></button><button data-lang="en">EN</button><button data-lang="ru">RU</button></div>
 <main>
 
 <!-- ============ HOME ============ -->
@@ -2487,7 +2494,10 @@ const GLYPHS = {
   castle:'M4 21V9h3v3h3V9h4v3h3V9h3v12zM10 21v-5h4v5M4 9V5M20 9V5',
   spiral:'M12 12a1 1 0 1 1 1-1 3 3 0 0 1-3 3 4 4 0 0 1-4-4 6 6 0 0 1 6-6 7 7 0 0 1 7 7 8 8 0 0 1-8 8',
   lock:'M5 11h14v10H5zM8 11V7a4 4 0 0 1 8 0v4',
-  people:'M9 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM17 11a2.5 2.5 0 1 0 0-5M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M15 14c3 0 6 2 6 6'
+  people:'M9 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM17 11a2.5 2.5 0 1 0 0-5M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M15 14c3 0 6 2 6 6',
+  lorraine:'M12 2v20M8 6h8M5 10.5h14',
+  arrows:'M12 12V3M10 5l2-2 2 2M12 12l7.8 4.5M17.1 16.7l2.7-.2-1.1-2.4M12 12l-7.8 4.5M5.3 14.1l-1.1 2.4 2.7.2M12 12l7.8-4.5M18.7 9.9l1.1-2.4-2.7-.2M12 12 4.2 7.5M6.9 7.3l-2.7.2 1.1 2.4M12 12v9M10 19l2 2 2-2',
+  monad:'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 3a4.5 4.5 0 0 0 0 9 4.5 4.5 0 0 1 0 9'
 };
 const EMBLEM_RULES = [
   [/Xishanism|Helvet|Georg|Geo-|Geoan|Geolib/, 'mountain'], [/Aquarian/, 'wave'], [/Emporism/, 'coin'], [/Charterism/, 'scroll'],
@@ -2509,7 +2519,788 @@ const EMBLEM_RULES = [
 ];
 const GROUP_GLYPH = {"Third Position":'flag', "Reactionary":'castle', "Conservative":'shield', "Centrist":'scales', "Centre-Left":'rose', "Liberal":'torch', "Socialist":'fist', "Marxist":'star', "Left-Libertarian":'fist', "Centre-Libertarian":'hands', "Right-Libertarian":'torch', "Left-Anarchist":'anarchy', "Centre-Anarchist":'anarchy', "Right-Anarchist":'coin', "Accelerationist":'bolt', "Dystopian":'eye', "Fictional":'scroll'};
 IDEOS.forEach(id => { const r = EMBLEM_RULES.find(([re]) => re.test(id.n)); id.gl = r ? r[1] : (GROUP_GLYPH[id.g] || 'star'); });
-const emblem = (id, size, cls) => `<span class="emb ${cls || ''}" style="--c:${id.c};--rc:${TIERS[id.tier].c};--s:${size}px" aria-hidden="true"><i><svg viewBox="0 0 24 24"><path d="${GLYPHS[id.gl]}"/></svg></i></span>`;
+/* ---------------- IDEOLOGY FLAGS ----------------
+   Each emblem is a small flag (30×20). Well-known ideologies use their real-world flag or a close
+   version of it; the rest get a flag generated from their colors. Fascist and Nazi ideologies
+   deliberately get neutral generated flags.
+   FLAGS: "Name": [pattern, [colors], glyph, glyph position, glyph color]
+   layouts: see LAYOUTS below (solid, h2, h3, h5, v2, v3, diag, diagR, bend, cross, plus, saltire, chevron, chev3,
+   band, vband, chief, base, canton, ring, disc, quad, xquad, border, lozenge, pile, tri, pall, rays, grid, stripes)
+   glyph position: c = centre, k = top-left canton, h = hoist (left side) */
+const FLAGS = {
+  // ---- Anarchist family: the classic diagonal flags, each made distinct ----
+  "Anarcho-Communism":['diag',['#d0021b','#111']],
+  "Anarcho-Syndicalism":['diagR',['#d0021b','#111'],'gear','c','#fff'],
+  "Anarcho-Capitalism":['diag',['#f6c700','#111']],
+  "Green Anarchism":['diag',['#2e9e3e','#111']],
+  "Anarcho-Primitivism":['diag',['#7a5a2e','#2e5e1e'],'tree','c','#fff'],
+  "Solarpunk Anarchism":['rays',['#f2c230','#2e9e3e'],'sun','c','#fff'],
+  "Christian Anarchism":['diag',['#f4f4f4','#111'],'cross','c','#c9930c'],
+  "Catholic Workerism":['vband',['#111','#f4f4f4'],'dove','c','#c9930c'],
+  "Mutualism":['diag',['#e8761a','#111']],
+  "Market Anarchism":['diagR',['#f6c700','#333'],'coin','c','#fff'],
+  "Agorism":['diag',['#111','#f6c700'],'anarchy','c','#fff'],
+  "Left-Agorism":['diag',['#d0021b','#f6c700']],
+  "Insurrectionary Anarchism":['bend',['#111','#7a0010'],'bolt','c','#fff'],
+  "Post-left":['quad',['#111','#555','#111','#555']],
+  "Ego-Communism":['ring',['#111','#d0021b'],'spiral','c','#fff'],
+  "Ego-Mutualism":['ring',['#111','#e8761a'],'spiral','c','#fff'],
+  "Crypto-Anarchism":['border',['#111','#1fa9bd'],'lock','c','#fff'],
+  "Platformism":['diagR',['#111','#d0021b'],'star','c','#fff'],
+  "Geoanarchism":['diag',['#2e9e3e','#f6c700'],'mountain','c','#fff'],
+  "Panarchism":['quad',['#d0021b','#f6c700','#2e9e3e','#111']],
+  "Anarcho-Transhumanism":['diag',['#1f6fd6','#111'],'chip','c','#fff'],
+  "Hoppeanism":['chief',['#f6c700','#111'],'shield','c','#f6c700'],
+  "Autarchism":['diagR',['#f6c700','#111'],'spiral','c','#fff'],
+  "Avaritionism":['lozenge',['#111','#f6c700'],'coin','c','#111'],
+  "Bleeding-Heart Anarcho-Capitalism":['diag',['#f6c700','#c8102e'],'hands','c','#fff'],
+  "Free-Market Anarcho-Distributism":['diag',['#f6c700','#2e7d32'],'wheat','c','#fff'],
+  "Traditionalist Anarcho-Distributism":['diag',['#111','#2e7d32'],'cross','c','#f2e6c9'],
+  "Lys Noir":['solid',['#111'],'crown','c','#f4f4f4'],
+  "National-Anarchism":['diag',['#111','#1d2b53'],'flag','c','#fff'],
+  "Post-Anarchism":['diag',['#7a3fbf','#111']],
+  "Green Politics":['solid',['#2e9e3e'],'sun','c','#ffd400'],
+  // ---- Marxist family ----
+  "Marxism-Leninism":['solid',['#c8102e'],'star','k','#ffd700'],
+  "Stalinism":['border',['#a50f1f','#ffd700'],'star','c','#ffd700'],
+  "Mao Zedong Thought":['solid',['#de2910'],'sun','k','#ffde00'],
+  "Marxism Leninism Maoism":['chief',['#de2910','#111'],'fist','c','#ffde00'],
+  "Maoism Third Worldism":['h2',['#de2910','#2e7d32'],'globe','c','#ffde00'],
+  "Trotskyism":['ring',['#c8102e','#111'],'globe','c','#fff'],
+  "Juche":['h3',['#024fa2','#ed1c27','#024fa2'],'star','c','#fff'],
+  "Titoism":['h3',['#0c4076','#fff','#c6363c'],'star','c','#c6363c'],
+  "Castroism":['h2',['#d0021b','#111'],'star','c','#fff'],
+  "Guevarism":['solid',['#111'],'star','c','#d0021b'],
+  "Hoxhaism":['border',['#e41e20','#111'],'star','c','#111'],
+  "Dengism":['solid',['#de2910'],'gear','c','#ffde00'],
+  "Eurocommunism":['band',['#c8102e','#fff'],'star','c','#c8102e'],
+  "Luxemburgism":['vband',['#c8102e','#f4f4f4'],'rose','c','#c8102e'],
+  "Council Communism":['h2',['#c8102e','#111'],'gear','c','#fff'],
+  "Bordigism":['pile',['#8b0000','#111'],'star','c','#fff'],
+  "Italian Left Communism":['tri',['#8b0000','#009246','#f4f4f4'],'star','c','#fff'],
+  "Cyber-Communism":['grid',['#c8102e','#1fa9bd'],'chip','c','#fff'],
+  "De Leonism":['canton',['#c8102e','#f4f4f4'],'gear','k','#c8102e'],
+  "National Communism":['chev3',['#c8102e','#f4f4f4','#1d2b53','#111'],'star','h','#ffd700'],
+  "Marxism-Kemalism":['canton',['#e30a17','#8b0000'],'star','k','#fff'],
+  // ---- Social democracy & socialism ----
+  "Social Democracy":['solid',['#e3000f'],'rose','c','#fff'],
+  "Democratic Socialism":['h2',['#e3000f','#9b0012'],'rose','c','#fff'],
+  "Nordic Model":['cross',['#c8102e','#fff']],
+  "Fabian Socialism":['border',['#c8102e','#f4f4f4'],'book','c','#c8102e'],
+  "Green Social Democracy":['h2',['#e3000f','#2e9e3e'],'rose','c','#fff'],
+  "Christian Socialism":['cross',['#c8102e','#f4f4f4']],
+  "Christian Democracy":['solid',['#f08a00'],'cross','c','#fff'],
+  "Eco-Socialism":['bend',['#c8102e','#2e9e3e'],'leaf','c','#fff'],
+  // ---- Liberal ----
+  "Social Liberalism":['solid',['#f2b800'],'torch','c','#fff'],
+  "Classical Liberalism":['solid',['#f6c700'],'torch','c','#1d1f23'],
+  "Objectivism":['solid',['#1d1f23'],'coin','c','#f6c700'],
+  "Green Liberalism":['h2',['#2e9e3e','#f6c700'],'leaf','c','#fff'],
+  "Pirate Politics":['solid',['#572b85'],'anarchy','c','#fff'],
+  // ---- Conservative ----
+  "Paleoconservatism":['band',['#0b3d91','#c8102e'],'shield','c','#fff'],
+  "Neoconservatism":['canton',['#c8102e','#0b3d91'],'star','k','#fff'],
+  "Gaullism":['v3',['#002395','#fff','#ed2939'],'lorraine','c','#002395'],
+  "Social Gaullism":['tri',['#ed2939','#002395','#f4f4f4'],'lorraine','c','#fff'],
+  "Neo-Gaullism":['canton',['#0b3d91','#f4f4f4'],'lorraine','k','#0b3d91'],
+  "Bonapartist Gaullism":['border',['#002395','#c9a227'],'crown','c','#c9a227'],
+  "Reform Gaullism":['chief',['#3a8fd9','#ed2939'],'lorraine','c','#fff'],
+  "Left-Gaullism":['vband',['#ed2939','#f4f4f4'],'lorraine','c','#ed2939'],
+  "Putinism":['h3',['#fff','#0039a6','#d52b1e'],'shield','c','#c9a227'],
+  // ---- Kemalism: one family, eight clearly different flags ----
+  "Classical Kemalism":['solid',['#e30a17'],'arrows','c','#fff'],
+  "Left Kemalism":['h2',['#e30a17','#7a0010'],'fist','c','#fff'],
+  "Socialist Kemalism":['canton',['#7a0010','#e30a17'],'arrows','k','#fff'],
+  "Liberal Kemalism":['band',['#e30a17','#f4f4f4'],'torch','c','#e30a17'],
+  "Centrist Kemalism":['ring',['#f4f4f4','#e30a17'],'arrows','c','#fff'],
+  "Conservative Kemalism":['chief',['#e30a17','#0b3d91'],'shield','c','#fff'],
+  "Nationalist Kemalism":['border',['#e30a17','#f4f4f4'],'arrows','c','#fff'],
+  "Ethnonationalist Kemalism":['pile',['#e30a17','#111'],'flag','c','#fff'],
+  // ---- Other real-world ----
+  "Peronism":['h3',['#75aadb','#fff','#75aadb'],'sun','c','#f6b40e'],
+  "Ba'athism":['chev3',['#111','#fff','#007a3d','#ce1126']],
+  "Tridemism":['canton',['#fe0000','#000095'],'sun','k','#fff'],
+  "Carlism":['saltire',['#fff','#c60b1e']],
+  "Autocratic Monarchism":['solid',['#2c0050'],'crown','c','#ffd700'],
+  "Feudal Monarchism":['band',['#4b0082','#ffd700'],'crown','c','#4b0082'],
+  "Clerical Monarchism":['canton',['#4b0082','#f4f4f4'],'cross','k','#c9930c'],
+  "American Technocracy":['solid',['#6b6f76'],'monad','c','#fff'],
+  "Ingsoc":['solid',['#111'],'eye','c','#c8102e'],
+  "Gileadism":['solid',['#a4161a'],'eye','c','#fff'],
+  "Democratic Confederalism":['h3',['#f6c700','#d0021b','#2e9e3e'],'star','c','#fff'],
+  "Helvetic Model":['solid',['#d52b1e'],'cross','c','#fff'],
+  "Ujamaa":['bend',['#1eb53a','#00a3dd'],'wheat','c','#fcd116'],
+  "Mugabeism":['h5',['#319208','#ffd200','#de2010','#111','#319208'],'star','c','#fff'],
+  "Titoism2":null,
+  // ---- Fictional: original flags ----
+  "Praesidism":['band',['#14213d','#c9a227'],'column','c','#fff'],
+  "Charterism":['canton',['#2b2d42','#1fa9bd'],'scroll','k','#fff'],
+  "Emporism":['h2',['#0b6e4f','#c9a227'],'coin','c','#fff'],
+  "Xishanism":['h5',['#e8302c','#f5c400','#1a5fb4','#fff','#111'],'mountain','c','#fff'],
+  "Concordism":['ring',['#e8eef5','#3a8fd9'],'people','c','#fff'],
+  "Aquarianism":['h3',['#0b4f8a','#1fa9bd','#7fd3e8'],'wave','c','#fff'],
+  "Custodianism":['chevron',['#2f5d3a','#8b7d5a'],'tree','h','#fff'],
+  "Collegialism":['quad',['#3a8fd9','#e8941a','#3fae5e','#d6458f'],'scales','c','#fff'],
+  "Pactism":['saltire',['#123a6b','#e9e3d0'],'hands','c','#fff'],
+  "Mnemocracy":['band',['#2d1b3d','#8b5a2b'],'hourglass','c','#f5c542'],
+  "Covenantalism":['cross',['#f0e6d2','#6b4a2b'],'book','c','#fff']
+};
+delete FLAGS.Titoism2;
+
+/* ---- Flag layouts (30×20). Each returns the shapes; c = colors ---- */
+const R = (x,y,w,h,col) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${col}"/>`;
+const PG = (pts,col) => `<polygon points="${pts}" fill="${col}"/>`;
+const LAYOUTS = {
+  solid:  c => R(0,0,30,20,c[0]),
+  h2:     c => R(0,0,30,10,c[0]) + R(0,10,30,10,c[1]),
+  h3:     c => R(0,0,30,7,c[0]) + R(0,6.67,30,7,c[1]) + R(0,13.33,30,6.67,c[2]),
+  h5:     c => c.map((col,k) => R(0,k*4,30,4.1,col)).join(''),
+  v2:     c => R(0,0,15.1,20,c[0]) + R(15,0,15,20,c[1]),
+  v3:     c => R(0,0,10.1,20,c[0]) + R(10,0,10.1,20,c[1]) + R(20,0,10,20,c[2]),
+  diag:   c => PG('0,0 30,0 0,20',c[0]) + PG('30,0 30,20 0,20',c[1]),
+  diagR:  c => PG('0,0 30,20 0,20',c[1]) + PG('0,0 30,0 30,20',c[0]),
+  bend:   c => R(0,0,30,20,c[0]) + PG('0,0 6,0 30,16 30,20 24,20 0,4',c[1]),
+  cross:  c => R(0,0,30,20,c[0]) + R(8,0,4,20,c[1]) + R(0,8,30,4,c[1]),
+  plus:   c => R(0,0,30,20,c[0]) + R(13,0,4,20,c[1]) + R(0,8,30,4,c[1]),
+  saltire:c => R(0,0,30,20,c[0]) + `<path d="M0 0 30 20M30 0 0 20" stroke="${c[1]}" stroke-width="3.6"/>`,
+  chevron:c => R(0,0,30,20,c[0]) + PG('0,0 11,10 0,20',c[1]),
+  chev3:  c => R(0,0,30,7,c[0]) + R(0,6.67,30,7,c[1]) + R(0,13.33,30,6.67,c[2]) + PG('0,0 11,10 0,20',c[3]),
+  band:   c => R(0,0,30,20,c[0]) + R(0,6.5,30,7,c[1]),
+  vband:  c => R(0,0,30,20,c[0]) + R(11,0,8,20,c[1]),
+  chief:  c => R(0,0,30,20,c[0]) + R(0,0,30,5,c[1]),
+  base:   c => R(0,0,30,20,c[0]) + R(0,15,30,5,c[1]),
+  canton: c => R(0,0,30,20,c[0]) + R(0,0,13,10,c[1]),
+  ring:   c => R(0,0,30,20,c[0]) + `<circle cx="15" cy="10" r="6.5" fill="${c[1]}"/>`,
+  disc:   c => R(0,0,30,20,c[0]) + `<circle cx="10" cy="10" r="6" fill="${c[1]}"/>`,
+  quad:   c => R(0,0,15,10,c[0]) + R(15,0,15,10,c[1]) + R(0,10,15,10,c[2]) + R(15,10,15,10,c[3]),
+  xquad:  c => PG('0,0 30,0 15,10',c[0]) + PG('30,0 30,20 15,10',c[1]) + PG('0,20 30,20 15,10',c[0]) + PG('0,0 0,20 15,10',c[1]),
+  border: c => R(0,0,30,20,c[1]) + R(2.5,2.5,25,15,c[0]),
+  lozenge:c => R(0,0,30,20,c[0]) + PG('15,2 27,10 15,18 3,10',c[1]),
+  pile:   c => R(0,0,30,20,c[0]) + PG('0,0 30,0 15,12',c[1]),
+  tri:    c => R(0,0,30,20,c[0]) + PG('0,0 30,0 0,20',c[1]) + PG('0,0 14,0 0,9.3',c[2]),
+  pall:   c => R(0,0,30,20,c[0]) + `<path d="M0 0 12 10 0 20M12 10H30" stroke="${c[1]}" stroke-width="4" fill="none"/>`,
+  rays:   c => R(0,0,30,20,c[0]) + [0,1,2,3,4,5,6,7].map(k => { const a = k*Math.PI/4, b = a + Math.PI/8; return PG(`15,10 ${15+30*Math.cos(a)},${10+30*Math.sin(a)} ${15+30*Math.cos(b)},${10+30*Math.sin(b)}`, c[1]); }).join(''),
+  grid:   c => R(0,0,30,20,c[0]) + [6,12,18,24].map(x => R(x,0,.8,20,c[1])).join('') + [5,10,15].map(y => R(0,y,30,.8,c[1])).join(''),
+  stripes:c => R(0,0,30,20,c[0]) + [0,1,2,3,4].map(k => R(0, 1+k*4, 30, 2, c[1])).join('')
+};
+
+/* ---------------- HAND-DRAWN REAL-WORLD FLAGS (30×20) ----------------
+   These replace the layout system for ideologies that have a real flag. Where the real symbol is
+   banned or a recognized hate symbol, a historical or game-style substitute is drawn instead
+   (e.g. National Socialism uses a HOI4-style Iron Cross flag). */
+const ST = (cx, cy, r, col, rot) => { rot = rot || -90; let p = []; for (let k = 0; k < 10; k++){ const a = (rot + k*36) * Math.PI/180, rr = k % 2 ? r*.42 : r; p.push((cx + rr*Math.cos(a)).toFixed(2) + ',' + (cy + rr*Math.sin(a)).toFixed(2)); } return `<polygon points="${p.join(' ')}" fill="${col}"/>`; };
+const G = (cx, cy, size, inner, extra) => `<g transform="translate(${cx - size/2} ${cy - size/2}) scale(${size/24})" ${extra || ''}>${inner}</g>`;
+const TX = (x, y, s, col, text, w) => `<text x="${x}" y="${y}" font-size="${s}" font-family="Arial,Helvetica,sans-serif" font-weight="${w || 800}" fill="${col}" text-anchor="middle">${text}</text>`;
+const HS = (cx, cy, size, col) => G(cx, cy, size, `<path d="M14.4 3.6A8.6 8.6 0 1 0 18.3 17.6L17.4 16.3A6.4 6.4 0 1 1 14.4 3.6z" fill="${col}"/><path d="M18 17.2 21.4 20.6" stroke="${col}" stroke-width="2.6" stroke-linecap="round"/><path d="M4.6 20.4 14.6 10.4" stroke="${col}" stroke-width="2.4" stroke-linecap="round"/><path d="M12.2 7.6 14.6 5.2 19.8 10.4 17.4 12.8z" fill="${col}"/>`);
+const IRONX = (cx, cy, size) => G(cx, cy, size, `<path d="M12 12 8.2 2h7.6zM12 12l-3.8 10h7.6zM12 12 2 8.2v7.6zM12 12l10-3.8v7.6z" fill="#111" stroke="#fff" stroke-width="1.1" stroke-linejoin="round"/>`);
+const FASCES = (cx, cy, size, col) => G(cx, cy, size, `<rect x="9.5" y="4" width="5" height="17.5" rx="1" fill="${col}"/><path d="M10.7 4v17.5M12 4v17.5M13.3 4v17.5" stroke="rgba(0,0,0,.35)" stroke-width=".5"/><path d="M9 8h6M9 13h6M9 18h6" stroke="rgba(0,0,0,.5)" stroke-width=".9"/><path d="M14.5 5.5c4.5-.5 6.5 2 6.5 5.2-2.4.3-4.6-.6-6.5-2z" fill="${col}"/><circle cx="12" cy="3" r="1.3" fill="${col}"/>`);
+const YOKE = (cx, cy, size, col) => G(cx, cy, size, `<g stroke="${col}" stroke-width="1.3" fill="none" stroke-linecap="round"><path d="M12 21 5 4M12 21l-3.5-17M12 21V4M12 21l3.5-17M12 21l7-17"/><path d="M4 13.5c3.5 3.5 12.5 3.5 16 0" stroke-width="2.4"/></g><g fill="${col}"><path d="M5 4 3.6 6.3 6.3 5.6zM8.5 4 7.4 6.4 10 5.9zM12 4l-1.3 2.4h2.6zM15.5 4 14 5.9l2.6.5zM19 4l-1.3 1.6 2.7.7z"/></g>`);
+const FLEUR = (cx, cy, size, col) => G(cx, cy, size, `<g fill="${col}"><path d="M12 2c-2.6 3.2-2.8 6.7 0 10.5 2.8-3.8 2.6-7.3 0-10.5z"/><path d="M11.4 12.6C9 8.6 3.6 8.4 3.4 12.3c-.1 2.6 2.7 3.4 4.1 1.6-1.7.1-2.2-1.6-1-2.4 1.8-1.1 3.6.3 4.9 1.1z"/><path d="M12.6 12.6c2.4-4 7.8-4.2 8-.3.1 2.6-2.7 3.4-4.1 1.6 1.7.1 2.2-1.6 1-2.4-1.8-1.1-3.6.3-4.9 1.1z"/><rect x="6.5" y="12.8" width="11" height="2" rx=".6"/><path d="M11 14.8h2l.8 6.2h-3.6z"/></g>`);
+const COMPASS = (cx, cy, size, col) => G(cx, cy, size, `<circle cx="12" cy="12" r="5.2" fill="none" stroke="${col}" stroke-width="1"/><path d="M12 1.5v21M1.5 12h21" stroke="${col}" stroke-width=".7"/><path d="M12 4.5 13.6 10.4 19.5 12 13.6 13.6 12 19.5 10.4 13.6 4.5 12 10.4 10.4z" fill="${col}"/><path d="M12 4.5 13.6 10.4 12 12zM19.5 12 13.6 13.6 12 12zM12 19.5 10.4 13.6 12 12zM4.5 12 10.4 10.4 12 12z" fill="rgba(0,0,0,.25)"/>`);
+const WHEEL = (cx, cy, size, col) => G(cx, cy, size, `<g stroke="${col}" fill="none" stroke-width="1.6"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="1.6" fill="${col}"/><path d="M12 3.5v17M3.5 12h17M6 6l12 12M18 6 6 18"/></g>`);
+const SNAKE = (cx, cy, size, col) => G(cx, cy, size, `<path d="M5.5 18.5c-3.5-3.5-.5-8.5 4-7.5 4 .9 4.6 5.6 1.4 6.6-3 .9-4.6-2.4-2.2-3.7M13.6 12.8c1.6-4.8 6.6-5.6 7.6-2.4.6 2-1 3.2-2.6 2.6" stroke="${col}" stroke-width="2.2" fill="none" stroke-linecap="round"/><path d="M5.5 18.5 3 21M18.6 13.2l2.4 1.2" stroke="${col}" stroke-width="1.6" stroke-linecap="round"/>`);
+const EAGLE2 = (cx, cy, size, col) => G(cx, cy, size, `<path fill="${col}" d="M12 9 9.6 4.6 7.6 5.4l1 3.4C6 7.9 3.4 8.9 1.6 11.6c2.2 0 3.8.5 5 1.5-2.2.4-3.4 2-4 4.1 2.2-1 4.2-1.4 6.4-1L10 21.5l2-2 2 2 1-5.3c2.2-.4 4.2 0 6.4 1-.6-2.1-1.8-3.7-4-4.1 1.2-1 2.8-1.5 5-1.5-1.8-2.7-4.4-3.7-7-2.8l1-3.4-2-.8z"/><circle cx="8.6" cy="4.6" r="1.3" fill="${col}"/><circle cx="15.4" cy="4.6" r="1.3" fill="${col}"/>`);
+const ARROWS8 = (cx, cy, size, col) => G(cx, cy, size, `<g stroke="${col}" stroke-width="1.6" stroke-linecap="round" fill="${col}">${[0,45,90,135,180,225,270,315].map(a => `<g transform="rotate(${a} 12 12)"><path d="M12 12V2.2"/><path d="M12 1 10 4h4z" stroke-width=".6"/></g>`).join('')}</g>`);
+const KEYS = (cx, cy, size) => G(cx, cy, size, `<g stroke-width="1.6" fill="none" stroke-linecap="round"><g stroke="#c9a227" transform="rotate(45 12 12)"><circle cx="12" cy="18" r="2.6"/><path d="M12 15.4V3.5M12 5h2.5M12 7.5h2"/></g><g stroke="#cfd4da" transform="rotate(-45 12 12)"><circle cx="12" cy="18" r="2.6"/><path d="M12 15.4V3.5M12 5H9.5M12 7.5h-2"/></g></g>`);
+const CROSS_G = (cx, cy, size, col, w) => G(cx, cy, size, `<path d="M12 2v20M5.5 8h13" stroke="${col}" stroke-width="${w || 2.8}" stroke-linecap="square"/>`);
+const CRESC = (cx, cy, r, bg, col) => `<circle cx="${cx}" cy="${cy}" r="${r}" fill="${col}"/><circle cx="${cx + r*.26}" cy="${cy}" r="${r*.8}" fill="${bg}"/>` + ST(cx + r*1.05, cy, r*.5, col, 0);
+const ROSE = (cx, cy, size, col) => G(cx, cy, size, `<path d="M12 21v-8" stroke="#2e7d32" stroke-width="1.6"/><path d="M12 13c-3.6 0-6-2.4-6-5.6C8.4 6.2 10 6.6 12 8.6c2-2 3.6-2.4 6-1.2 0 3.2-2.4 5.6-6 5.6z" fill="${col}"/><path d="M12 16c-2-1.4-4-1.4-5.5.6M12 18c2-1.4 4-1.4 5.5.6" stroke="#2e7d32" stroke-width="1.4" fill="none"/>`);
+const UNION = (w, h) => { const sx = w/30, sy = h/20; return `<g transform="scale(${sx} ${sy})"><rect width="30" height="20" fill="#012169"/><path d="M0 0 30 20M30 0 0 20" stroke="#fff" stroke-width="4"/><path d="M0 0 30 20M30 0 0 20" stroke="#c8102e" stroke-width="1.4"/><path d="M15 0v20M0 10h30" stroke="#fff" stroke-width="6"/><path d="M15 0v20M0 10h30" stroke="#c8102e" stroke-width="3.4"/></g>`; };
+const USA = (cantonInner) => [...Array(13)].map((_,k) => R(0, k*20/13, 30, 20/13 + .02, k % 2 ? '#fff' : '#b22234')).join('') + R(0,0,12,10.77,'#3c3b6e') + (cantonInner !== undefined ? cantonInner : [...Array(20)].map((_,k) => `<circle cx="${1.5 + (k%5)*2.25}" cy="${1.4 + Math.floor(k/5)*2.6}" r=".55" fill="#fff"/>`).join(''));
+const STRIPES = (cols) => cols.map((c,k) => R(0, k*20/cols.length, 30, 20/cols.length + .02, c)).join('');
+const NORDIC = (bg, fg, inner) => R(0,0,30,20,bg) + R(8,0,4,20,fg) + R(0,8,30,4,fg) + (inner ? R(9,0,2,20,inner) + R(0,9,30,2,inner) : '');
+const SWISS = (bg, extra) => R(0,0,30,20,bg) + R(13,4,4,12,'#fff') + R(9,8,12,4,'#fff') + (extra || '');
+const NATO = (bg, extra) => R(0,0,30,20,bg) + (extra || '') + COMPASS(15, 10, 15, '#fff');
+const RU3 = () => STRIPES(['#fff','#0039a6','#d52b1e']);
+
+const FLAG_ART = {
+  "Anarcho-Communism": PG('0,0 30,0 0,20','#d0021b') + PG('30,0 30,20 0,20','#111'),
+  "Anarcho-Syndicalism": PG('0,0 30,0 0,20','#111') + PG('30,0 30,20 0,20','#d0021b') + G(15,10,8,`<path d="M4 20 20 4M17 4h3v3M4 4l16 16M4 17v3h3" stroke="#fff" stroke-width="1.8" fill="none"/>`),
+  "Anarcho-Capitalism": PG('0,0 30,0 0,20','#f6c700') + PG('30,0 30,20 0,20','#111'),
+  "Green Anarchism": PG('0,0 30,0 0,20','#2e9e3e') + PG('30,0 30,20 0,20','#111'),
+  "Mutualism": PG('0,0 30,0 0,20','#ef7d00') + PG('30,0 30,20 0,20','#111'),
+  "Anarcho-Transhumanism": PG('0,0 30,0 0,20','#1f6fd9') + PG('30,0 30,20 0,20','#111'),
+  "Post-Anarchism": PG('0,0 30,0 0,20','#7b3fbe') + PG('30,0 30,20 0,20','#111'),
+  /* ---- Marxist & socialist ---- */
+  "Marxism-Leninism": R(0,0,30,20,'#cc0000') + HS(15,11,11,'#ffd700') + ST(15,3.4,1.9,'#ffd700'),
+  "Stalinism": R(0,0,30,20,'#a50000') + `<rect x="1.2" y="1.2" width="27.6" height="17.6" fill="none" stroke="#ffd700" stroke-width="1.1"/>` + ST(15,10.6,7,'#ffd700') + HS(15,10.6,5,'#a50000'),
+  "Mao Zedong Thought": R(0,0,30,20,'#de2910') + ST(5,5,3,'#ffde00') + ST(10,2,1,'#ffde00',-60) + ST(12,4,1,'#ffde00',-80) + ST(12,7,1,'#ffde00',-100) + ST(10,9,1,'#ffde00',-120),
+  "Dengism": R(0,0,30,20,'#de2910') + R(0,14.5,30,5.5,'#f6c700') + HS(5.5,5.2,7.5,'#ffde00'),
+  "Marxism Leninism Maoism": R(0,0,30,20,'#b30000') + `<circle cx="15" cy="10" r="6.3" fill="#ffde00"/>` + HS(15,10.2,8.5,'#b30000'),
+  "Maoism Third Worldism": R(0,0,30,20,'#de2910') + R(0,15,30,5,'#2e7d32') + ST(15,7.5,4,'#ffde00'),
+  "Trotskyism": R(0,0,30,20,'#c8102e') + G(13,10,13,`<circle cx="12" cy="12" r="9" fill="none" stroke="#fff" stroke-width="1.3"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z" fill="none" stroke="#fff" stroke-width="1"/>`) + HS(13,10,7,'#ffd700') + TX(23.5,14.5,9,'#fff','4'),
+  "Juche": R(0,0,30,20,'#024fa2') + R(0,3.2,30,13.6,'#fff') + R(0,3.9,30,12.2,'#ed1c27') + `<circle cx="10.5" cy="10" r="4.4" fill="#fff"/>` + ST(10.5,10.2,4.1,'#ed1c27'),
+  "Titoism": STRIPES(['#0c4076','#fff','#c6363c']) + ST(15,10.4,5.4,'#f0c724') + ST(15,10.4,4.6,'#c6363c'),
+  "Castroism": STRIPES(['#002a8f','#fff','#002a8f','#fff','#002a8f']) + PG('0,0 13,10 0,20','#cb1515') + ST(4.6,10,3,'#fff'),
+  "Guevarism": R(0,0,30,10,'#d0021b') + R(0,10,30,10,'#111') + ST(15,10,4.2,'#ffd700'),
+  "Hoxhaism": R(0,0,30,20,'#e41e20') + EAGLE2(15,11.3,13,'#111') + ST(15,3.2,1.9,'#ffd700') + ST(15,3.2,1.3,'#e41e20'),
+  "Eurocommunism": R(0,0,30,20,'#c8102e') + R(9.5,6,3.7,9,'#009246') + R(13.1,6,3.7,9,'#fff') + R(16.7,6,3.7,9,'#ce2b37') + HS(15,10.5,9,'#ffd700') + ST(15,4,1.5,'#ffd700'),
+  "National Communism": STRIPES([]) + R(0,0,10.1,20,'#002b7f') + R(10,0,10.1,20,'#fcd116') + R(20,0,10,20,'#ce1126') + `<ellipse cx="15" cy="10" rx="3.6" ry="4.4" fill="#3b7f3a" stroke="#c99a1d" stroke-width=".8"/>` + ST(15,6.4,1,'#ce1126'),
+  "Bordigism": R(0,0,30,20,'#8b0000') + HS(15,10,11,'#111'),
+  "Italian Left Communism": R(0,0,30,20,'#c8102e') + R(0,14.5,10,5.5,'#009246') + R(10,14.5,10,5.5,'#fff') + R(20,14.5,10,5.5,'#ce2b37') + HS(15,7.3,9,'#fff'),
+  "Council Communism": R(0,0,30,20,'#141414') + R(0,0,7,20,'#c8102e') + G(18.5,10,13,`<g fill="none" stroke="#c8102e" stroke-width="1.6"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9 7 7M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1"/></g>`) + HS(18.5,10,6,'#c8102e'),
+  "Luxemburgism": R(0,0,30,20,'#c8102e') + TX(15,13.5,8.5,'#fff','SPARTAKUS',900).replace('font-size="8.5"','font-size="4.1"'),
+  "Social Democracy": R(0,0,30,20,'#e3000f') + ROSE(15,10,15,'#fff'),
+  "Democratic Socialism": R(0,0,30,20,'#e3000f') + R(0,14,30,6,'#111') + ROSE(11.5,8.5,11,'#fff') + G(19.5,8.5,9,`<path d="M7 11V6a1.5 1.5 0 0 1 3 0v4M10 10V5a1.5 1.5 0 0 1 3 0v5M13 10V6a1.5 1.5 0 0 1 3 0v5M16 11V8a1.5 1.5 0 0 1 3 0v6c0 4-3 7-7 7s-6-2-6-5v-3a1.5 1.5 0 0 1 3 0" fill="#fff" stroke="#111" stroke-width=".8"/>`),
+  "Fabian Socialism": R(0,0,30,20,'#fff') + `<rect x="1.2" y="1.2" width="27.6" height="17.6" fill="none" stroke="#c8102e" stroke-width="2.4"/>` + G(15,10,14,`<path d="M3 15c1.5-4.5 5.5-7 9-7s7.5 2.5 9 7z" fill="#2e7d32"/><path d="M8 9.5 12 15l4-5.5M5 15h14" stroke="#fff" stroke-width=".8" fill="none"/><circle cx="21.5" cy="13.5" r="1.6" fill="#2e7d32"/><path d="M6 15l-1 2.5M18 15l1 2.5" stroke="#2e7d32" stroke-width="1.4"/>`),
+  "Christian Socialism": R(0,0,30,20,'#7a1022') + CROSS_G(11,10,12,'#f2c230') + ROSE(19,10.5,10,'#fff'),
+  "Cybersyn Socialism": R(0,0,30,10,'#fff') + R(0,10,30,10,'#d52b1e') + R(0,0,10,10,'#0039a6') + ST(5,5,2.8,'#fff'),
+  "Gandhian Socialism": STRIPES(['#ff9933','#fff','#138808']) + WHEEL(15,10,6,'#7a4a1f'),
+  "Ujamaa": PG('0,0 30,0 0,20','#1eb53a') + PG('30,0 30,20 0,20','#00a3dd') + `<path d="M0 20 30 0" stroke="#fcd116" stroke-width="7"/><path d="M0 20 30 0" stroke="#111" stroke-width="5"/>`,
+  "Mugabeism": STRIPES(['#319208','#ffd200','#de2010','#111','#de2010','#ffd200','#319208']) + PG('0,0 12,10 0,20','#fff') + `<path d="M0 0 12 10 0 20" stroke="#111" stroke-width=".6" fill="none"/>` + ST(4.2,10,2.6,'#de2010'),
+  "Democratic Confederalism": STRIPES(['#f6c700','#d0021b','#2e9e3e']) + ST(15,10,3.3,'#fff'),
+  "American Technocracy": R(0,0,30,20,'#6b6f76') + `<circle cx="15" cy="10" r="6.3" fill="#c8102e"/><path d="M15 3.7a3.15 3.15 0 0 1 0 6.3 3.15 3.15 0 0 0 0 6.3A6.3 6.3 0 0 1 15 3.7z" fill="#e8e8e8"/>`,
+  /* ---- Third Position (banned symbols replaced) ---- */
+  "National-Socialism": R(0,0,30,20,'#cc0000') + `<circle cx="15" cy="10" r="7" fill="#fff"/>` + IRONX(15,10,11),
+  "Italian Fascism": R(0,0,10.1,20,'#009246') + R(10,0,10.1,20,'#fff') + R(20,0,10,20,'#ce2b37') + FASCES(15,10,13,'#111'),
+  "Falangism": R(0,0,30,20,'#c8102e') + R(10,0,10,20,'#111') + YOKE(15,10,14,'#c8102e'),
+  "National Syndicalism": STRIPES(['#c8102e','#111','#c8102e']) + YOKE(15,10,11,'#fff'),
+  "Brazilian Integralism": R(0,0,30,20,'#1f4fa8') + `<circle cx="15" cy="10" r="6.4" fill="#fff"/>` + TX(15,14.3,12,'#111','Σ',900),
+  "Rexism": R(0,0,30,20,'#b4141e') + G(15,6.8,8.5,`<path d="M3 18h18M4 18 3 7l5 4 4-7 4 7 5-4-1 11z" fill="#f2c230" stroke="#f2c230" stroke-width="1"/>`) + TX(15,17,5.5,'#f2c230','REX',900),
+  "Legionarianism": R(0,0,30,20,'#2d5a27') + CROSS_G(15,10,12,'#fff'),
+  "Peronism": STRIPES(['#75aadb','#fff','#75aadb']) + G(15,10,6.5,`<circle cx="12" cy="12" r="5" fill="#f6b40e"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9 7 7M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1" stroke="#f6b40e" stroke-width="2"/>`) + TX(15,17.6,2.8,'#1d3e6e','JUSTICIALISMO',900),
+  "Ba'athism": STRIPES(['#111','#fff','#007a3d']) + PG('0,0 11,10 0,20','#ce1126'),
+  "Duginism": R(0,0,30,20,'#f6c700') + ARROWS8(15,10,15,'#111'),
+  "Fiumanism": R(0,0,30,20,'#6d1a36') + `<circle cx="15" cy="10" r="6" fill="none" stroke="#e3b23c" stroke-width="1.3"/><circle cx="20.6" cy="7.6" r="1" fill="#e3b23c"/>` + [[11,8.6],[12.4,7.6],[14,8.2],[15.4,7.4],[16.6,9],[18.2,9.4],[18.6,11.2]].map(([x,y]) => ST(x,y,.9,'#e3b23c')).join(''),
+  "Eneasism": R(0,0,30,20,'#009b3a') + PG('15,2 28,10 15,18 2,10','#fedf00') + `<circle cx="15" cy="10" r="4.6" fill="#002776"/><path d="M10.6 9.2c3-1 6-1 8.8.6" stroke="#fff" stroke-width=".7" fill="none"/>`,
+  "Ethnocacerismo": R(0,0,10,20,'#d91023') + R(10,0,10,20,'#fff') + R(20,0,10,20,'#d91023') + G(15,10,8,`<circle cx="12" cy="12" r="5" fill="#e3a21a"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9 7 7M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1" stroke="#e3a21a" stroke-width="2"/>`),
+  "Tridemism": R(0,0,30,20,'#fe0000') + R(0,0,15,10,'#000095') + G(7.5,5,7.6,`<g fill="#fff">${[...Array(12)].map((_,k) => `<path transform="rotate(${k*30} 12 12)" d="M12 1.5 13.3 7h-2.6z"/>`).join('')}<circle cx="12" cy="12" r="5"/></g><circle cx="12" cy="12" r="4.2" fill="#000095"/><circle cx="12" cy="12" r="3.6" fill="#fff"/>`),
+  "Classical Kemalism": R(0,0,30,20,'#e30a17') + G(15,10,14,`<g fill="#fff" stroke="#fff" stroke-width="1.2" stroke-linecap="round">${[0,60,120,180,240,300].map(a => `<g transform="rotate(${a} 12 12)"><path d="M12 12V3.5"/><path d="M12 2 10.2 5h3.6z" stroke-width=".4"/></g>`).join('')}</g>`),
+  "Nationalist Kemalism": R(0,0,30,20,'#e30a17') + CRESC(12,10,5,'#e30a17','#fff'),
+  "Pekerism": R(0,0,30,20,'#e30a17') + R(0,0,30,20,'none') + `<rect x="1.5" y="1.5" width="27" height="17" fill="none" stroke="#fff" stroke-width="1.2"/>` + G(15,10,11,`<g fill="#fff" stroke="#fff" stroke-width="1.4" stroke-linecap="round">${[0,60,120,180,240,300].map(a => `<g transform="rotate(${a} 12 12)"><path d="M12 12V3.5"/><path d="M12 2 10.2 5h3.6z" stroke-width=".4"/></g>`).join('')}</g>`),
+  "Savinkovism": R(0,0,30,20,'#c8102e') + PG('0,20 30,4 30,20','#111') + G(11,8,10,`<path d="M20 4 9 15M20 4h-4M20 4v4M6 12l6 6M8 16l-4 4" stroke="#fff" stroke-width="2.2" fill="none" stroke-linecap="round"/>`),
+  "Xishanism": R(0,0,30,20,'#e2b323') + `<text x="15" y="15.2" font-size="13" font-family="'Noto Serif SC','Songti SC','SimSun',serif" font-weight="900" fill="#111" text-anchor="middle">晋</text>`,
+  /* ---- Reactionary & monarchist ---- */
+  "Autocratic Monarchism": STRIPES(['#111','#f6c700','#fff']),
+  "Mladorossism": R(0,0,30,20,'#b3121b') + R(0,0,8,6.7,'#111') + R(0,6.67,8,6.7,'#f6c700') + R(0,13.33,8,6.67,'#fff') + R(8,0,.7,20,'#f2c230') + G(19.5,11,14,`<g stroke="#f2c230" stroke-width="2" stroke-linecap="round"><path d="M12 7v15M9.8 9h4.4M7 12.5h10M9 19.5l6-2.6"/></g><path d="M7.5 5.6h9L17.6 1.5 14.6 3.2 12 .4 9.4 3.2 6.4 1.5z" fill="#f2c230"/>`) + HS(25.6,16.2,5,'#f2c230'),
+  "Integralism": R(0,0,30,20,'#f4f1e6') + FLEUR(15,10,13,'#c9a227'),
+  "Carlism": R(0,0,30,20,'#fff') + `<path d="M3 1 27 19M27 1 3 19" stroke="#c60b1e" stroke-width="2.8" stroke-linecap="round" stroke-dasharray="2.2 .8"/>`,
+  "Optimateism": R(0,0,30,20,'#8b1a1a') + `<rect x="1.3" y="1.3" width="27.4" height="17.4" fill="none" stroke="#e3b23c" stroke-width=".9"/>` + TX(15,12.8,7.5,'#e3b23c','SPQR',900),
+  "Serenissimism": R(0,0,30,20,'#b3121b') + G(15,8.6,11,`<path d="M4 5a2 2 0 0 1 2-2h14v16H6a2 2 0 0 0-2 2zM4 21a2 2 0 0 1 2-2h14" fill="none" stroke="#f2c230" stroke-width="1.8"/>`) + [3,9,15,21,27].map(x => PG(`${x-2.4},17 ${x+2.4},17 ${x},20`,'#f2c230')).join(''),
+  "National Capitalism": R(0,0,30,20,'#1d2b53') + R(0,13,30,7,'#e8b400') + G(15,8,9,`<path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM15 9c-.5-1-1.6-1.5-3-1.5-1.8 0-3 .9-3 2.2 0 3 6 1.6 6 4.6 0 1.3-1.2 2.2-3 2.2-1.4 0-2.5-.5-3-1.5M12 6v1.5M12 16.5V18" fill="none" stroke="#e8b400" stroke-width="2"/>`),
+  /* ---- Conservative ---- */
+  "Putinism": RU3() + EAGLE2(15,10,10,'#c9a227'),
+  "Kekkonism": NORDIC('#fff','#002f6c'),
+  "Kjærsgaardism": NORDIC('#c8102e','#fff'),
+  "One-Nation Conservatism": UNION(30,20),
+  "Liberal Toryism": R(0,0,30,20,'#0087dc') + UNION(13,8.7),
+  "Red Toryism": R(0,0,30,20,'#0087dc') + `<circle cx="15" cy="10" r="7" fill="#fff"/>` + G(15,10,12,`<path d="M12 22v-7" stroke="#c8102e" stroke-width="2"/><path d="M12 2c-3 0-5 2-5 4-2 .5-3.5 2.5-3 4.5.5 2 2.5 3 4.5 3 1 1.5 2.5 2 3.5 2s2.5-.5 3.5-2c2 0 4-1 4.5-3 .5-2-1-4-3-4.5 0-2-2-4-5-4z" fill="#c8102e"/>`),
+  "Gaullism": R(0,0,10.1,20,'#002395') + R(10,0,10.1,20,'#fff') + R(20,0,10,20,'#ed2939') + G(15,10,13,`<path d="M12 2v20M8 6h8M5 10.5h14" stroke="#002395" stroke-width="2.2"/>`),
+  "Social Gaullism": R(0,0,15.1,20,'#002395') + R(15,0,15,20,'#ed2939') + G(15,10,14,`<path d="M12 2v20M8 6h8M5 10.5h14" stroke="#fff" stroke-width="2.4"/>`),
+  "Neo-Gaullism": R(0,0,30,20,'#002395') + R(0,15,30,5,'#ed2939') + R(0,13.5,30,1.5,'#fff') + G(15,7.3,10,`<path d="M12 2v20M8 6h8M5 10.5h14" stroke="#fff" stroke-width="2.4"/>`),
+  "Bonapartist Gaullism": R(0,0,30,20,'#1f4d2b') + R(0,16,10,4,'#002395') + R(10,16,10,4,'#fff') + R(20,16,10,4,'#ed2939') + G(15,5.6,7,`<path d="M3 18h18M4 18 3 7l5 4 4-7 4 7 5-4-1 11z" fill="#c9a227"/>`) + TX(15,14.6,8,'#c9a227','N',900),
+  "Reform Gaullism": R(0,0,30,20,'#fff') + R(0,0,30,4,'#002395') + R(0,16,30,4,'#ed2939') + G(15,10,10,`<path d="M12 2v20M8 6h8M5 10.5h14" stroke="#002395" stroke-width="2.2"/>`),
+  "Left-Gaullism": R(0,0,30,20,'#ed2939') + `<circle cx="15" cy="10" r="6.5" fill="#fff"/>` + G(15,10,10,`<path d="M12 2v20M8 6h8M5 10.5h14" stroke="#ed2939" stroke-width="2.4"/>`),
+  "Conservative Atlanticism": NATO('#0b3d91'),
+  "Neoconservative Atlanticism": NATO('#002f6c', R(0,0,30,3,'#c8102e') + R(0,17,30,3,'#c8102e')),
+  "Paleoconservatism": R(0,0,30,20,'#1c2a4a') + G(15,10,15,`<path d="M12 2 4 5v6c0 5.5 3.5 9 8 11 4.5-2 8-5.5 8-11V5z" fill="#fff"/><path d="M12 4.3 6 6.5v4.8c0 4.2 2.6 7 6 8.5 3.4-1.5 6-4.3 6-8.5V6.5z" fill="#b22234"/><path d="M12 4.3v15.5M6 10h12M6 14h12" stroke="#fff" stroke-width="1.3"/>`),
+  "Buchanan Paleoconservatism": R(0,0,30,20,'#3c3b6e') + R(0,15,30,5,'#b22234') + ST(15,7.5,5,'#fff') + TX(15,18.8,2.7,'#fff','AMERICA FIRST',900),
+  "Old Right Paleoconservatism": R(0,0,30,20,'#f4f1e6') + USA('') .replace(/fill="#b22234"/g,'fill="#8b3a3a"').replace(/fill="#3c3b6e"/g,'fill="#2b2f55"') + [...Array(13)].map((_,k) => { const a = (k/13)*Math.PI*2 - Math.PI/2; return ST(6 + 3.5*Math.cos(a), 5.4 + 3.5*Math.sin(a), .65, '#fff'); }).join(''),
+  "Christian Democracy": R(0,0,30,20,'#f08a00') + G(15,10,12,`<path d="M3 12c4-6 13-6 18 0-5 6-14 6-18 0zM21 12l2-3v6z" fill="none" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"/>`),
+  /* ---- Centrist ---- */
+  "Radicalism": R(0,0,30,20,'#c8102e') + `<circle cx="15" cy="10" r="6.6" fill="#fff"/>` + G(15,10,10,`<path d="M5 19h14c0-5-1-9-4-12-1.5-1.5-4-3-7-2 2 1 2.5 3 2 5-.6 2.4-3.6 4-5 9z" fill="#c8102e"/><path d="M5 16.5h14" stroke="#002395" stroke-width="1.6"/>`),
+  "Austro-Corporatism": STRIPES(['#ed2939','#fff','#ed2939']) + G(15,10,8,`<path d="M12 2 3 6v6c0 5 4 8 9 10 5-2 9-5 9-10V6z" fill="#ed2939" stroke="#111" stroke-width="1"/><path d="M3.5 11h17" stroke="#fff" stroke-width="3"/>`),
+  "Steppe Eurasianism": R(0,0,30,20,'#00afca') + G(15,8.6,10,`<g fill="#fec50c">${[...Array(16)].map((_,k) => `<path transform="rotate(${k*22.5} 12 12)" d="M12 1 12.9 6h-1.8z"/>`).join('')}<circle cx="12" cy="12" r="5"/></g>`) + `<path d="M8 15.5c2.5 1.6 4.5 1.6 7 0s4.5-1.6 7 0" stroke="#fec50c" stroke-width="1" fill="none"/>` + `<rect x="1.6" y="0" width="1.4" height="20" fill="#fec50c" opacity=".85"/>`,
+  "Catholic Social Teaching": R(0,0,15.1,20,'#ffe000') + R(15,0,15,20,'#fff') + KEYS(22.5,10.4,11) + G(22.5,4.4,4.5,`<path d="M6 18h12l-1-10-5-5-5 5z" fill="#c9a227"/>`),
+  "Third Way": R(0,0,30,20,'#6b2c91') + R(0,0,30,7,'#e3000f') + R(0,13,30,7,'#f6c700') + TX(15,12.6,6.8,'#fff','III',900),
+  "Davos System": R(0,0,30,20,'#003c71') + G(15,10,12,`<circle cx="12" cy="12" r="9" fill="none" stroke="#fff" stroke-width="1.4"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z" fill="none" stroke="#fff" stroke-width="1.1"/>`),
+  /* ---- Centre-left ---- */
+  "Nordic Model": NORDIC('#006aa7','#fecc00'),
+  "Green Social Democracy": R(0,0,30,20,'#2e9e3e') + ROSE(15,10,15,'#e3000f'),
+  "Labour Atlanticism": R(0,0,15.1,20,'#0b3d91') + R(15,0,15,20,'#c8102e') + COMPASS(15,10,15,'#fff'),
+  "Longism": USA('') + G(6,5.4,8,`<path d="M3 18h18M4 18 3 7l5 4 4-7 4 7 5-4-1 11z" fill="#f2c230" stroke="#f2c230" stroke-width="1"/>`) + R(13,6.2,17,7.4,'#3c3b6e') + TX(21.5,11.6,3.6,'#f2c230','SHARE OUR WEALTH',900).replace('font-size="3.6"','font-size="2.05"'),
+  "Social-Helveticism": R(0,0,30,20,'#fff') + R(13,4,4,12,'#d52b1e') + R(9,8,12,4,'#d52b1e') + ROSE(25.3,4.6,6.5,'#d52b1e') + `<rect x=".5" y=".5" width="29" height="19" fill="none" stroke="#d52b1e" stroke-width="1"/>`,
+  "Ecevitism": R(0,0,30,20,'#fff') + R(0,0,30,2.6,'#e30a17') + R(0,17.4,30,2.6,'#e30a17') + G(15,10,11,`<path d="M5 18c3-4 8-11 14-13-2 4-7 9-14 13zM12 9l-5-3" fill="#2e7d32" stroke="#2e7d32" stroke-width="1"/>`),
+  /* ---- Liberal ---- */
+  "Classical Liberalism": R(0,0,30,20,'#1d3a8a') + G(15,10,13,`<path d="M9 10h6l-1 11h-4zM12 10c-2-2-2-4 0-7 2 3 2 5 0 7z" fill="#f6c700"/>`),
+  "Social Liberalism": R(0,0,30,20,'#fdbb30') + R(0,14,30,6,'#e3000f') + G(15,7.6,10,`<path d="M9 10h6l-1 11h-4zM12 10c-2-2-2-4 0-7 2 3 2 5 0 7z" fill="#fff"/>`),
+  "Liberal Atlanticism": PG('0,0 30,0 0,20','#004990') + PG('30,0 30,20 0,20','#f6c700') + COMPASS(15,10,14,'#fff'),
+  "Transatlantic Federalism": R(0,0,15,20,'#003399') + [...Array(12)].map((_,k) => { const a = k*Math.PI/6; return ST(7.5 + 4.3*Math.cos(a), 10 + 4.3*Math.sin(a), .8, '#ffcc00'); }).join('') + [...Array(7)].map((_,k) => R(15, k*20/7, 15, 20/7 + .02, k % 2 ? '#fff' : '#b22234')).join(''),
+  "American Model": USA(),
+  "New Deal Liberalism": R(0,0,30,20,'#fff') + R(0,0,30,3,'#c8102e') + R(0,17,30,3,'#c8102e') + G(15,9.6,11,`<path d="M12 6c-1-2-3-3-5-3l1 2c-3 0-5 2-6 4l3-.5c-1 1.5-1 3.5 0 5l2-1.5c0 2 1 4 3 5l1-2 1 3 1-3 1 2c2-1 3-3 3-5l2 1.5c1-1.5 1-3.5 0-5l3 .5c-1-2-3-4-6-4l1-2c-2 0-4 1-5 3z" fill="#1f4fa8"/>`) + TX(15,16.4,2.8,'#1f4fa8','NRA',900),
+  "Venizelism": STRIPES(['#0d5eaf','#fff','#0d5eaf','#fff','#0d5eaf','#fff','#0d5eaf','#fff','#0d5eaf']) + R(0,0,11.1,11.1,'#0d5eaf') + R(4.45,0,2.22,11.1,'#fff') + R(0,4.45,11.1,2.22,'#fff'),
+  "Tsaingwenism": R(0,0,30,20,'#1b9431') + R(13,2,4,16,'#fff') + R(7,8,16,4,'#fff') + G(15,10,6,`<path d="M12 3c2 1 4 4 4 8 0 4-2 8-5 10-1-3-3-6-3-10 0-4 2-7 4-8z" fill="#1b9431"/>`),
+  "Liberal Imperialism": R(0,0,30,20,'#c8102e') + UNION(15,10) + `<circle cx="22.5" cy="10.5" r="3.4" fill="#fff"/>` + G(22.5,10.5,5,`<path d="M3 18h18M4 18 3 7l5 4 4-7 4 7 5-4-1 11z" fill="#c9a227"/>`),
+  "National Liberalism": STRIPES(['#111','#fff','#dd0000']),
+  "Ordoliberalism": STRIPES(['#111','#dd0000','#ffce00']) + G(15,10,8,`<path d="M12 3v18M7 21h10M4 7h16M7 7l-3 7a3 3 0 0 0 6 0zM17 7l-3 7a3 3 0 0 0 6 0z" fill="none" stroke="#fff" stroke-width="2"/>`),
+  "Whiggism": R(0,0,30,10,'#1d3a6e') + R(0,10,30,10,'#e8d9a8'),
+  "Libertarian Conservatism": R(0,0,30,20,'#f6c700') + SNAKE(15,9,12,'#3d5a1e') + TX(15,18,2.5,'#111','DONT TREAD ON ME',900),
+  /* ---- Libertarian & anarchist extras ---- */
+  "Paleolibertarianism": R(0,0,30,20,'#f6c700') + R(0,15,30,5,'#111') + SNAKE(15,8.2,11,'#3d5a1e'),
+  "Helvetic Model": SWISS('#d52b1e'),
+  "Progressive Helveticism": SWISS('#d52b1e', `<rect x="1" y="1" width="28" height="18" fill="none" stroke="#2e9e3e" stroke-width="2"/>`),
+  "Libertarian Helveticism": SWISS('#d52b1e', `<rect x="1" y="1" width="28" height="18" fill="none" stroke="#f6c700" stroke-width="2"/>`),
+  "Pirate Politics": R(0,0,30,20,'#572b85') + G(15,10,13,`<path d="M12 3v14M12 4c4 2 6 6 6 11H12zM12 6c-3 2-4.5 5-4.5 9H12z" fill="#fff"/><path d="M5 17h14l-2 3H7z" fill="#111"/>`),
+  /* ---- Dystopian (fiction) ---- */
+  "Ingsoc": R(0,0,30,20,'#111') + `<circle cx="15" cy="10" r="7" fill="#b30000"/>` + TX(15,12.6,6.6,'#fff','INGSOC',900).replace('font-size="6.6"','font-size="3.6"'),
+  "Gileadism": R(0,0,30,20,'#8a0f14') + G(15,10,12,`<path d="M12 3c-2 3-6 4-6 9 0 4 3 8 6 9 3-1 6-5 6-9 0-5-4-6-6-9z" fill="#fff"/>`) + `<ellipse cx="15" cy="9" rx="2.6" ry="3.6" fill="#8a0f14"/>`,
+  "Russian Imperial Cult": R(0,0,30,20,'#f6c700') + R(0,0,30,2.5,'#111') + R(0,17.5,30,2.5,'#111') + EAGLE2(15,10,13,'#111') + ST(15,10.5,1.4,'#c8102e')
+};
+
+
+/* Real flag images (Wikimedia Commons, wikis, Reddit r/vexillology and other sites), loaded by the visitor's browser.
+   Entries are either a Commons file name or a full image URL.
+   Each image is laid over the hand-drawn flag: if a file can't load, the drawn flag shows instead.
+   Add an entry with the exact Commons file name to give an ideology a real flag. */
+const FLAG_IMG = {
+ "Marxism-Leninism": "Flag of the Soviet Union.svg",
+ "Mao Zedong Thought": "Flag of the People's Republic of China.svg",
+ "Juche": "Flag of North Korea.svg",
+ "Castroism": "Flag of Cuba.svg",
+ "Titoism": "Flag of SFR Yugoslavia.svg",
+ "Hoxhaism": "Flag of Albania (1946–1992).svg",
+ "National Communism": "Flag of Romania (1965–1989).svg",
+ "Ujamaa": "Flag of TANU.svg",
+ "Mugabeism": "Flag of ZANU-PF.svg",
+ "Cybersyn Socialism": "Flag of Chile.svg",
+ "Gandhian Socialism": "1931 Flag of India.svg",
+ "Peronism": "Flag of Justicialist Party 2.svg",
+ "Ba'athism": "Flag of the Ba'ath Party.svg",
+ "Tridemism": "Flag of the Republic of China (Kuomintang).svg",
+ "Nationalist Kemalism": "Flag of Turkey.svg",
+ "Classical Kemalism": "Flag of the Republican People's Party (Turkey).svg",
+ "Autocratic Monarchism": "Flag of the Russian Empire (black-yellow-white).svg",
+ "Carlism": "Carlist flag (1875).webp",
+ "Integralism": "Royal Standard of the King of France.svg",
+ "Optimateism": "Vexilloid of the Roman Empire.svg",
+ "Putinism": "Flag of Russia.svg",
+ "Kekkonism": "Flag of Finland.svg",
+ "Kjærsgaardism": "Flag of Denmark.svg",
+ "One-Nation Conservatism": "Flag of the United Kingdom.svg",
+ "Gaullism": "Flag of Free France (1940-1944).svg",
+ "Conservative Atlanticism": "Flag of NATO.svg",
+ "American Model": "Flag of the United States.svg",
+ "Libertarian Conservatism": "Gadsden flag.svg",
+ "Venizelism": "Flag of Greece.svg",
+ "Nordic Model": "Flag of Sweden.svg",
+ "Helvetic Model": "Flag of Switzerland.svg",
+ "Catholic Social Teaching": "Flag of the Vatican City.svg",
+ "Transatlantic Federalism": "Flag of Europe.svg",
+ "Steppe Eurasianism": "Flag of Kazakhstan.svg",
+ "Ethnocacerismo": "Flag of the ethnocacerist movement.png",
+ "Eneasism": "Flag of Brazil.svg",
+ "Austro-Corporatism": "Flag of Austria.svg",
+ "Ordoliberalism": "Flag of Germany.svg",
+ "National Liberalism": "https://external-preview.redd.it/xPWX0ysYgGkXwh8g_rQOYyiSlS5HwdBID-9EahPFZDA.png?auto=webp&s=2103b76584099210e16d3e0647aabd9ec1a8dd2f",
+ "National Syndicalism": "Flag of The Movimento Nacional Sindicalista (1930s).jpg",
+ "Brazilian Integralism": "Bandeira da Ação Integralista Brasileira (variante 02).svg",
+ "Duginism": "Flag of the Eurasian Youth Union.svg",
+ "Fiumanism": "https://redflood.wiki.gg/images/thumb/FIU_accelerationism.png/600px-FIU_accelerationism.png?782c30",
+ "Savinkovism": "Socialist-Revolutionary Party flag.svg",
+ "Revolutionary Nationalism": "Flag of National Revolutionary Movement.png",
+ "Mladorossism": "Flag of Mladorossi.svg",
+ "Serenissimism": "Flag of the Republic of Venice.svg",
+ "Radicalism": "Flag of Radical Civic Union.svg",
+ "Third Way": "Flag of Third Way (Poland).svg",
+ "Christian Democracy": "Flag of the Christian Democracy.svg",
+ "Christian Socialism": "Christian socialist flag.png",
+ "Whiggism": "Buff flag of the Whigs.svg",
+ "National Bolshevism": "National Bolshevik Party Flag.svg",
+ "Democratic Socialism": "Democratic Socialism Flag.svg",
+ "Libertarian Socialism": "Libertarian Socialism Flag.svg",
+ "Conservative Socialism": "Concept flag for conservative socialism.jpg",
+ "American Technocracy": "TechnocracyMovementFlag.png",
+ "Marxism Leninism Maoism": "Maoism Flag.svg",
+ "Stalinism": "Flag of the Soviet Union (1936–1955, with Stalin).svg",
+ "Dengism": "Flag of the Chinese Communist Party.svg",
+ "Luxemburgism": "Flag of the Spartacus League (1918 variant).svg",
+ "Eurocommunism": "Flag of the Italian Communist Party (1946).svg",
+ "Guevarism": "Movimiento 26 de Julio Flag ver 3.jpg",
+ "Council Communism": "Council communist flag.png",
+ "Democratic Confederalism": "Flag of Rojava.svg",
+ "Pirate Politics": "Pirate Party flag.svg",
+ "Agorism": "Agorist flag with symbol.svg",
+ "Left-Agorism": "Agorism flag.svg",
+ "Paleolibertarianism": "Paleolibertarianism Flag.jpg",
+ "Dark Enlightenment": "Dark Enlightenment flag.svg",
+ "Objectivism": "ObjectivismFlag.png",
+ "National Libertarianism": "National Libertarian flag.jpg",
+ "Neolibertarianism": "American Libertarian Flag.svg",
+ "Solarpunk Anarchism": "Solarpunk anarchist flag with symbol.svg",
+ "Mutualism": "Mutualist flag with symbol.svg",
+ "Market Anarchism": "A market anarchism flag.svg",
+ "Anarcho-Capitalism": "Flag of Anarcho-capitalism.svg",
+ "Green Anarchism": "Green and Black flag.svg",
+ "Anarcho-Transhumanism": "Anarcho-Transhumanist flag with symbol.svg",
+ "Ego-Communism": "Flag of Anarcho-egoism.svg",
+ "Anarcho-Syndicalism": "CNT FAI flag.svg",
+ "Anarcho-Communism": "Anarchist flag.svg",
+ "Crypto-Anarchism": "Crypto-Anarchist flag with symbol.png",
+ "Platformism": "Anarchy Star Flag.svg",
+ "Eco-Socialism": "Ecosoc flag.svg",
+ "Social Liberalism": "Flag of the Danish Social Liberal Party.svg",
+ "Falangism": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c3/Bandera_FE_JONS.svg/1280px-Bandera_FE_JONS.svg.png",
+ "Rexism": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c4/Drapeau_de_Rex.svg/250px-Drapeau_de_Rex.svg.png",
+ "Social-Bonapartism": "https://static.wikia.nocookie.net/napoleonbonaparte/images/7/7d/Mouvement_Bonapartiste_flag.jpeg/revision/latest?cb=20120925213148",
+ "Reactionary Feudalism": "https://preview.redd.it/meet-my-ideology-ancap-reactionary-feudalism-or-maybe-v0-l3ov891tceja1.jpg?auto=webp&s=9becf97f4c170032f0046a657ccaaddcdcda23cf",
+ "Neo-Absolutism": "https://static.wikia.nocookie.net/globecraftmc/images/6/6e/Enlightened_absolutism.png/revision/latest/scale-to-width-down/500?cb=20210820185908",
+ "Aristocratic Cameralism": "https://static.wikia.nocookie.net/althistory/images/a/af/Flag_of_Aristocratic_France.png/revision/latest/scale-to-width-down/1200?cb=20210516055340",
+ "Feudal Monarchism": "https://preview.redd.it/31swizigzmg01.png?width=1080&crop=smart&auto=webp&s=f3ba3322a064a2ca399fda396eea94b13daa2ecc",
+ "Clerical Monarchism": "https://preview.redd.it/flag-design-for-monarchism-v0-q39ccuwf5oha1.jpg?auto=webp&s=0185f118a1fa71aae4374b690e6cee06dd1e9c8e",
+ "Developmental Theocracy": "https://i.redd.it/54s3oiwwmp3d1.png",
+ "Monarquia Syndicalista": "https://preview.redd.it/l3nfo2xt8sm51.jpg?auto=webp&s=0f17cc17c061fb49a6b1453364b3811345b8c20f",
+ "Paleoconservatism": "https://preview.redd.it/72mk4kjwzfg51.png?width=1080&crop=smart&auto=webp&s=010e6d24a43e6469a6ead5fbb190d2c19608342e",
+ "Agrarian Conservatism": "https://static.wikia.nocookie.net/althistory/images/0/0e/AgrarianismFlag_(TNE).png/revision/latest/scale-to-width-down/258?cb=20110819022554",
+ "Social Gaullism": "https://i.redd.it/xt5pi5wi31u71.png",
+ "Bonapartist Gaullism": "https://preview.redd.it/capetian-bonapartist-monarchist-unity-flag-by-me-v0-239hnprmajyb1.png?width=2811&format=png&auto=webp&s=dc2e8060cead7aea8bc74ba9577b69ef35ae5607",
+ "Right-Social Authoritarianism": "https://i.redd.it/a3tyjftjlyv61.jpg",
+ "Paternalistic Conservatism": "https://pbs.twimg.com/media/HJ-nr3LawAAsKmi.jpg",
+ "Neoconservative Atlanticism": "https://preview.redd.it/neoconservatism-flag-v0-lnn4novtq6jb1.png?width=640&crop=smart&auto=webp&s=8612c6b9b2269664bb2c5bdd1dd553ad9ac263cf",
+ "Rockefeller Republicanism": "https://i.redd.it/kcevutbcjaf51.jpg",
+ "Democratic Transhumanism": "https://preview.redd.it/oqeqyfjwtnt51.jpg?width=640&crop=smart&auto=webp&s=48bec5ea982464208e430b06761dddcf6ca287da",
+ "Neo-Solidarism": "https://preview.redd.it/neo-sol-flag-in-game-banner-v0-by33m0esr5wc1.png?width=1000&format=png&auto=webp&s=369beeefeae2f250f0919bb7f13986ed97f5b395",
+ "Bleeding-Heart Authoritarianism": "https://preview.redd.it/h4ty8s0zosfy.png?auto=webp&s=f6ccb683637845431763676b492b56a76057d577",
+ "Social Democracy": "https://static.miraheze.org/borealwiki/5/56/Social_Democrats_Flag.svg",
+ "Conservative Social Democracy": "https://preview.redd.it/fojouegl84l51.png?width=1080&crop=smart&auto=webp&s=4baa9619f11f3ac5023cbf24e99390e70f743627",
+ "Social Distributism": "https://i.redd.it/71mlcayyuva71.png",
+ "Liberal Socialism": "https://preview.redd.it/flag-for-liberal-socialism-v0-by07fv9svnsc1.png?width=1080&crop=smart&auto=webp&s=805b769689d057212c013025f5cc9a7a8c14532f",
+ "Agrarian Social Democracy": "https://preview.redd.it/flag-for-agrarian-socialism-v0-msyevl97pyda1.png?width=1080&crop=smart&auto=webp&s=2fba7224bd412522a8e5ac67d9115f5daec7e410",
+ "Green Social Democracy": "https://preview.redd.it/the-flag-of-green-anarcho-socialism-v0-sfj0xahtymsa1.png?auto=webp&s=8927e5268cfda82c437f8557813f9277da03d9b3",
+ "Christian Social Democracy": "https://i.redd.it/christian-socialist-flag-made-by-me-v0-vmrmcpp79dr91.png?auto=webp&s=b4f77db1dadfa87e5a543ab088576effe955e894",
+ "Left-Social Authoritarianism": "https://preview.redd.it/b5kh1vpdawk91.png?auto=webp&s=a4f7c5b66b89f00bab701e0292d3b81ce4771177",
+ "Progressive Social Authoritarianism": "https://preview.redd.it/4h0w8gf99sl61.png?auto=webp&s=d68e94365527a430396e14776bf298a71864e5de",
+ "Left-Social Democracy": "https://i.redd.it/indlrruwp2f61.png",
+ "Classical Liberalism": "https://i.redd.it/r0vk3lhv9en61.jpg",
+ "Neoliberalism": "https://i.redd.it/119tklv8qw341.png",
+ "Bleeding-Heart Liberalism": "https://i.redd.it/zu4hvwtkatfa1.png",
+ "Geo-Liberalism": "https://preview.redd.it/cf60u75so8261.png?auto=webp&s=5d9b982c1c6722eb07ad17a81508dc9cf99bce17",
+ "Techno-Social Liberalism": "https://i.redd.it/t9ijp3aanvaa1.png",
+ "Paleosocialism": "https://preview.redd.it/the-flag-of-the-social-action-party-the-alliance-of-all-v0-hll84x2xflrb1.png?width=1103&format=png&auto=webp&s=0bce6a9c187f2edeb2f11c0bcf4c209ac1d3a8de",
+ "Cybernetic Socialism": "https://preview.redd.it/flag-of-cyber-socialism-redesign-v0-2s8lokx8qmy91.png?width=640&crop=smart&auto=webp&s=084aa4be1b4f862f3388eb9e0f93ac1e15c3efe8",
+ "Utopian Communitarianism": "https://preview.redd.it/possible-flags-for-the-utopian-community-of-modern-times-v0-zwk53teqkf0d1.jpg?width=640&crop=smart&auto=webp&s=ae52b917e633312485f2f40081a755a5ab78e1e4",
+ "Syndicalist Republicanism": "https://static.wikia.nocookie.net/wagopedia/images/6/68/PRS.jpg/revision/latest?cb=20220326014944",
+ "Left-Eurasianism": "https://preview.redd.it/geislfjk6rs71.png?auto=webp&s=0fe627b532f1beb649c8e2c9c14254114b0169cc",
+ "Socialist Technoliberalism": "https://preview.redd.it/uq326hii1un91.png?auto=webp&s=2be7799018b328fa4ea0a84c3f471400747df08b",
+ "Old Left-Populism": "https://preview.redd.it/flag-proposal-for-workers-democracy-an-old-left-wing-v0-pk9bhpvrkroa1.png?width=1080&crop=smart&auto=webp&s=739bfda6cc006efc5e09eb89c6b4213d007b5d37",
+ "Left-State Liberalism": "https://preview.redd.it/leftist-flag-design-v0-9g2i7qzj6lga1.png?width=640&crop=smart&auto=webp&s=a5f2266bacc27cb94b6d0fb8088cb6e1d06653a2",
+ "Fabian Socialism": "https://i.redd.it/fabianist-flag-how-could-i-make-this-better-v0-haxujt9bykla1.png?s=35b66718fc94c5b08e06b46f289633c14c59b3e2",
+ "Trotskyism": "https://preview.redd.it/v1kax06hjbl41.png?auto=webp&s=4a5729e6eb2be07111e82c7deef202d320428dd0",
+ "Cyber-Communism": "https://preview.redd.it/random-communist-flags-i-made-yall-can-name-em-if-you-want-v0-x7a2uotoxd4c1.png?width=900&format=png&auto=webp&s=6027f661100540ccf4950ef0b2c6a06958ce8ec5",
+ "De Leonism": "https://i.redd.it/mij9ebajql281.png",
+ "Bordigism": "https://preview.redd.it/y8lpav133yp81.jpg?width=1080&crop=smart&auto=webp&s=3a4495bebf50a4118b3085dbe4c6a13420c73ae4",
+ "Marxism-Kemalism": "https://preview.redd.it/gb2qhmsa1ba41.png?auto=webp&s=022dc606e0a6499c55cf4af319754b290ddc965e",
+ "Minarcho-Socialism": "https://preview.redd.it/anarcho-socialist-flag-v0-1l72f0gw7r7b1.jpg?width=1080&crop=smart&auto=webp&s=e55c44fdac6edcc73813bafe48deec6e8678c6d4",
+ "Guild Socialism": "https://i.redd.it/khkhcn6t75xc1.png",
+ "Fourierism": "https://preview.redd.it/fourierist-flag-for-shits-and-giggles-v0-pe36kdu5dmsc1.png?width=640&crop=smart&auto=webp&s=8d40ef125fca90eaf112cad8b5bb506bf91fab29",
+ "Scythianism": "https://external-preview.redd.it/BJo_ke3zhnQuBdaiOEDNUOxykPEm7qfc2KdzZNBSoAg.jpg?auto=webp&s=2c539a9a7f7b3b9d855b210ef14de115680bd0eb",
+ "Libertarian Municipalism": "https://preview.redd.it/communalist-libertarian-municipalist-usa-what-if-murray-v0-2hq6kfrbvo8c1.png?width=640&crop=smart&auto=webp&s=915b3e397cfa6b890e7717be872d113f5ec32820",
+ "Geolibertarianism": "https://i.redd.it/aysf23ihc5701.png",
+ "Social Libertarianism": "https://preview.redd.it/sq8iq82v2te31.png?auto=webp&s=40822c03cd69f7b1407137f4240eba6edc32747a",
+ "Bleeding-Heart Libertarianism": "https://i.redd.it/bleeding-heart-libertarian-ama-v0-defrdg2m4wn81.jpg?s=3a61bb69e8d03ec347fc41cc2fcb8ab02b78058b",
+ "Agorist Minarchism": "https://i.redd.it/6nbylc5gccz31.png",
+ "Communal Distributism": "https://i.redd.it/40b9ltkj5cc41.png",
+ "Libertarian Social Democracy": "https://preview.redd.it/libertarian-social-democratic-party-1-of-cascada-2-v0-lzi6hn64wida1.jpg?width=2192&format=pjpg&auto=webp&s=389ce15bf0e5e079a00823210bb983b471a8a95c",
+ "Progressive Helveticism": "https://preview.redd.it/flag-of-the-helvetic-republic-1798-1803-but-make-it-v0-4v3whj7xfigb1.png?width=2048&format=png&auto=webp&s=83ea04ba4f9007ce24674134e226876a7383af4b",
+ "Cyber-Libertarianism": "https://i.redd.it/w1eea1ywaqp71.png",
+ "Lys Noir": "https://i.redd.it/01mgkizkzs591.jpg",
+ "Christian Anarchism": "https://i.redd.it/flag-for-christian-anarchism-v0-k36t2b5bthob1.png?s=96686b1fdecf1fb472eacc25c6a1796a9695d27a",
+ "Insurrectionary Anarchism": "https://preview.redd.it/1snqqhqck2ey.png?width=640&crop=smart&auto=webp&s=2ba24b107b2c26db83c297c2d72164c07c6ae7a2",
+ "Catholic Workerism": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e6/Agnus_Dei_red_flag.svg/250px-Agnus_Dei_red_flag.svg.png",
+ "Mutualist Distributism": "https://upload.wikimedia.org/wikipedia/en/7/74/Mutualist_Reciprocity_flag.png",
+ "Panarchism": "https://i.redd.it/dh26xrwye8561.png",
+ "Geoanarchism": "https://i.redd.it/02cw1vhsf0171.png",
+ "Anarcho-Primitivism": "https://preview.redd.it/ca3gaxobdvy21.png?width=640&crop=smart&auto=webp&s=dc2f077690c34ee884bc571ddef80bd88e081650",
+ "Ego-Mutualism": "https://i.redd.it/ego-mutualism-v0-7lpqh4pf8g9c1.png?s=067e983429aade75a6c7b385c1e8ccd2beec6448",
+ "Hoppeanism": "https://i.redd.it/roy0yiukfmf41.png",
+ "Bleeding-Heart Anarcho-Capitalism": "https://i.redd.it/bm0umb8fk6771.png",
+ "Traditionalist Anarcho-Distributism": "https://preview.redd.it/flag-for-anarcho-distributism-v0-gd2cukb3s59b1.png?auto=webp&s=9173600b1c3444253320e54a7c0db84cb73c6719",
+ "Autarchism": "https://preview.redd.it/8t4pvz5ipng51.jpg?width=1080&crop=smart&auto=webp&s=5fede1052eb8b44adb2af5696a71fb36c4487bbc",
+ "Left-Accelerationism": "https://i.redd.it/xe9zrwm3l4q61.jpg",
+ "Right-Accelerationism": "https://i.redd.it/ai-tech-accelerationism-flag-v0-g8jgyw5w1xpa1.png?s=622517fe70cea2de165a1aedaf039beefa96c8da",
+ "Effective Accelerationism": "https://static.wikitide.net/aoinwiki/1/1b/Baliscan_accelerationism_flag.png"
+};
+const imgURL = f => /^https?:/.test(f) ? f : 'https://commons.wikimedia.org/wiki/Special:FilePath/' + encodeURIComponent(f.replace(/ /g, '_')) + '?width=240';
+
+/* FLAGS_GEN: layout flags chosen once by an optimiser that rendered every candidate and kept only
+   designs that look clearly different from every other flag. "Name": ["layout", [colours]].
+   Edit freely; ideologies missing here get a generated flag at load time. */
+const FLAGS_GEN = {
+  "Ethnonationalist Kemalism": ["h3", ["#8f24bc", "#f4f4f4", "#1d2b53"]],
+  "Feudal Monarchism": ["band", ["#4b0082", "#ffd700"]],
+  "Clerical Monarchism": ["canton", ["#4b0082", "#f4f4f4"]],
+  "Neoconservatism": ["base", ["#247dbc", "#e8b400"]],
+  "Conservative Kemalism": ["border", ["#92701c", "#2f5d9e"]],
+  "Centrist Kemalism": ["base", ["#bc24b0", "#7d7f86"]],
+  "Left Kemalism": ["h2", ["#7e921c", "#d4545b"]],
+  "Green Liberalism": ["h2", ["#2e9e3e", "#f6c700"]],
+  "Liberal Kemalism": ["border", ["#242ebc", "#e8b400"]],
+  "Socialist Kemalism": ["chief", ["#1c7c92", "#c8102e"]],
+  "Cyber-Communism": ["border", ["#51921c", "#c8102e"]],
+  "De Leonism": ["h2", ["#243bbc", "#c8102e"]],
+  "Marxism-Kemalism": ["canton", ["#90921c", "#ffffff"]],
+  "Eco-Socialism": ["diag", ["#bc24b2", "#ffffff"]],
+  "Objectivism": ["lozenge", ["#928a1c", "#ffffff"]],
+  "Left-Agorism": ["h3", ["#1c926c", "#f4f4f4", "#2e9e3e"]],
+  "Lys Noir": ["xquad", ["#ba24bc", "#ffffff"]],
+  "Solarpunk Anarchism": ["rays", ["#f2c230", "#2e9e3e"]],
+  "Christian Anarchism": ["diag", ["#f4f4f4", "#111"]],
+  "Insurrectionary Anarchism": ["diagR", ["#1c922d", "#c8102e"]],
+  "Catholic Workerism": ["vband", ["#111", "#f4f4f4"]],
+  "Platformism": ["diagR", ["#92721c", "#ffffff"]],
+  "Market Anarchism": ["diagR", ["#bc248c", "#151515"]],
+  "Panarchism": ["diagR", ["#2433bc", "#ffffff"]],
+  "Geoanarchism": ["bend", ["#bc4024", "#ffffff"]],
+  "Anarcho-Primitivism": ["diag", ["#9924bc", "#2e9e3e"]],
+  "Post-left": ["xquad", ["#2487bc", "#c8102e"]],
+  "Ego-Communism": ["rays", ["#24921c", "#c8102e"]],
+  "National-Anarchism": ["v3", ["#2e9e3e", "#f4f4f4", "#4824bc"]],
+  "Ego-Mutualism": ["xquad", ["#bc7324", "#151515"]],
+  "Hoppeanism": ["lozenge", ["#bc24ad", "#151515"]],
+  "Bleeding-Heart Anarcho-Capitalism": ["diag", ["#62921c", "#ffffff"]],
+  "Traditionalist Anarcho-Distributism": ["bend", ["#2454bc", "#d9b65a"]],
+  "Crypto-Anarchism": ["border", ["#111", "#1fa9bd"]],
+  "Avaritionism": ["bend", ["#1c923b", "#ffffff"]],
+  "Autarchism": ["border", ["#7a24bc", "#151515"]],
+  "Free-Market Anarcho-Distributism": ["h3", ["#92801c", "#1a1a1a", "#ffffff"]],
+  "Agorism": ["v2", ["#1c8092", "#ffffff"]],
+  "Praesidism": ["pall", ["#bc3624", "#ffffff"]],
+  "Charterism": ["rays", ["#1c924b", "#e8b400"]],
+  "Emporism": ["lozenge", ["#8f24bc", "#ffffff"]],
+  "Concordism": ["xquad", ["#92901c", "#ffffff"]],
+  "Aquarianism": ["h3", ["#0b4f8a", "#1fa9bd", "#7fd3e8"]],
+  "Custodianism": ["pall", ["#bc2466", "#2e9e3e"]],
+  "Collegialism": ["quad", ["#3a8fd9", "#e8941a", "#3fae5e", "#d6458f"]],
+  "Pactism": ["saltire", ["#123a6b", "#e9e3d0"]],
+  "Mnemocracy": ["v2", ["#bc6924", "#1d2b53"]],
+  "Covenantalism": ["xquad", ["#1c9272", "#d9b65a"]],
+  "Evolianism": ["tri", ["#88921c", "#5b2a86"]],
+  "Futurism": ["pile", ["#2485bc", "#ffffff"]],
+  "Agrarian Fascism": ["base", ["#22921c", "#ffffff"]],
+  "Strasserism": ["tri", ["#4a24bc", "#c8102e"]],
+  "Sansepolcrismo": ["disc", ["#1c927e", "#ffffff"]],
+  "Ecofascism": ["pile", ["#bc24ab", "#2e9e3e"]],
+  "Sorelianism": ["bend", ["#61921c", "#c8102e"]],
+  "Techno-Fascism": ["v3", ["#1fa9bd", "#f4f4f4", "#1c923d"]],
+  "National Solidarity": ["base", ["#7d24bc", "#ffffff"]],
+  "Clerical Fascism": ["tri", ["#92821c", "#ffffff"]],
+  "Cosmist Vanguardism": ["pile", ["#39921c", "#ffffff"]],
+  "Social Nationalism": ["border", ["#b024bc", "#ffffff"]],
+  "National Primitivism": ["border", ["#2470bc", "#ffffff"]],
+  "Social-Bonapartism": ["chief", ["#bc2445", "#ffffff"]],
+  "National Collectivism": ["base", ["#bc8a24", "#ffffff"]],
+  "Nazi-Maoism": ["pall", ["#1c928c", "#c8102e"]],
+  "Mosleyism": ["border", ["#53921c", "#ffffff"]],
+  "Revolutionary Nationalism": ["pall", ["#243dbc", "#ffffff"]],
+  "Neo-Nazism": ["h2", ["#bc3624", "#ffffff"]],
+  "Volkism": ["v3", ["#ffffff", "#1a1a1a", "#1c7092"]],
+  "Theocratic Distributism": ["v3", ["#d9b65a", "#f4f4f4", "#bc24b7"]],
+  "Reactionary Feudalism": ["saltire", ["#6a921c", "#ffffff"]],
+  "Neo-Absolutism": ["canton", ["#245ebc", "#ffffff"]],
+  "Aristocratic Cameralism": ["v2", ["#bc2431", "#ffffff"]],
+  "Developmental Theocracy": ["rays", ["#92781c", "#ffffff"]],
+  "Classical Eurasianism": ["h2", ["#1c8892", "#6b4a2b"]],
+  "National Social Capitalism": ["cross", ["#43921c", "#ffffff"]],
+  "Right-State Liberalism": ["pile", ["#242cbc", "#e8b400"]],
+  "Monarquia Syndicalista": ["grid", ["#bc4a24", "#ffffff"]],
+  "National Conservatism": ["bend", ["#a324bc", "#ffffff"]],
+  "Mesoconservatism": ["chevron", ["#bc2452", "#ffffff"]],
+  "Green Conservatism": ["chief", ["#4f24bc", "#ffffff"]],
+  "Clerical Conservatism": ["stripes", ["#bc7d24", "#ffffff"]],
+  "Free-Market Conservatism": ["plus", ["#bc24a3", "#e8b400"]],
+  "Agrarian Conservatism": ["chevron", ["#5b921c", "#ffffff"]],
+  "Conservative Technoliberalism": ["v2", ["#1c7892", "#e8b400"]],
+  "Right-Social Authoritarianism": ["plus", ["#bc2470", "#ffffff"]],
+  "Post-Soviet Autocracy": ["chief", ["#1c926a", "#ffffff"]],
+  "Paternalistic Conservatism": ["pile", ["#b724bc", "#ffffff"]],
+  "Hard Right Paleoconservatism": ["plus", ["#2469bc", "#ffffff"]],
+  "Compassionate Conservatism": ["quad", ["#bc3d24", "#ffffff"]],
+  "Rockefeller Republicanism": ["pall", ["#1c9253", "#ffffff"]],
+  "Democratic Transhumanism": ["plus", ["#9624bc", "#1fa9bd"]],
+  "Neo-Solidarism": ["plus", ["#8c921c", "#111111"]],
+  "Bleeding-Heart Authoritarianism": ["cross", ["#4524bc", "#ffffff"]],
+  "Conservative Social Democracy": ["v2", ["#bc2429", "#1fa9bd"]],
+  "Social Distributism": ["border", ["#1c9239", "#f6c700"]],
+  "Liberal Socialism": ["band", ["#7824bc", "#c8102e"]],
+  "Social Georgism": ["saltire", ["#927e1c", "#111111"]],
+  "Agrarian Social Democracy": ["stripes", ["#1c8292", "#ffffff"]],
+  "Progressive Corporatism": ["saltire", ["#bc247d", "#ffffff"]],
+  "Geo-Social Democracy": ["h3", ["#bc5224", "#f4f4f4", "#f6c700"]],
+  "Christian Social Democracy": ["diagR", ["#1c9261", "#d9b65a"]],
+  "Police Labourism": ["saltire", ["#ab24bc", "#111111"]],
+  "Left-Social Authoritarianism": ["diag", ["#2475bc", "#d4545b"]],
+  "Progressive Social Authoritarianism": ["v2", ["#bc244a", "#f6c700"]],
+  "Left-Wing Populism": ["v2", ["#1c9222", "#d4545b"]],
+  "Left-Social Democracy": ["chevron", ["#5724bc", "#ffffff"]],
+  "Neoliberalism": ["rays", ["#bc3124", "#1d3a8a"]],
+  "Bleeding-Heart Liberalism": ["vband", ["#1c7292", "#e8b400"]],
+  "Geo-Liberalism": ["bend", ["#bc2469", "#f6c700"]],
+  "Muscular Liberalism": ["h2", ["#bc6624", "#1d3a8a"]],
+  "Liberal Social Authoritarianism": ["diagR", ["#2461bc", "#e8b400"]],
+  "Technoliberalism": ["h3", ["#bc2436", "#f4f4f4", "#1fa9bd"]],
+  "Techno-Neoliberalism": ["h2", ["#6b24bc", "#1fa9bd"]],
+  "Liberal Meritocracy": ["border", ["#bc2487", "#e3a72f"]],
+  "Techno-Social Liberalism": ["chief", ["#bc4524", "#1fa9bd"]],
+  "National Bolshevism": ["canton", ["#9e24bc", "#111111"]],
+  "Conservative Socialism": ["v3", ["#c8102e", "#f4f4f4", "#2482bc"]],
+  "Paleosocialism": ["diagR", ["#bc2454", "#1fa9bd"]],
+  "Cybernetic Socialism": ["v3", ["#f6c700", "#f4f4f4", "#20921c"]],
+  "Utopian Communitarianism": ["rays", ["#4d24bc", "#c8102e"]],
+  "Syndicalist Republicanism": ["vband", ["#bc7824", "#1d3a8a"]],
+  "Left-Eurasianism": ["stripes", ["#1c9280", "#c8102e"]],
+  "Socialist Technoliberalism": ["rays", ["#bc24a8", "#111111"]],
+  "Old Left-Populism": ["saltire", ["#244fbc", "#c8102e"]],
+  "Left-State Liberalism": ["bend", ["#bc2624", "#1fa9bd"]],
+  "Communalism": ["grid", ["#1c6e92", "#ffffff"]],
+  "Minarcho-Socialism": ["xquad", ["#bc2461", "#f6c700"]],
+  "Libertarian Socialism": ["rays", ["#4024bc", "#ffffff"]],
+  "Guild Socialism": ["border", ["#1c9276", "#111111"]],
+  "Fourierism": ["plus", ["#68921c", "#f6c700"]],
+  "Scythianism": ["stripes", ["#bc242e", "#1fa9bd"]],
+  "Proutism": ["xquad", ["#1c9237", "#7b2fbe"]],
+  "Libertarian Municipalism": ["stripes", ["#7324bc", "#f6c700"]],
+  "Geolibertarianism": ["bend", ["#1c8692", "#111111"]],
+  "Social Libertarianism": ["diagR", ["#bc247f", "#f6c700"]],
+  "Bleeding-Heart Libertarianism": ["plus", ["#2426bc", "#e8b400"]],
+  "Minarcho-Distributism": ["cross", ["#bc4d24", "#1fa9bd"]],
+  "Agorist Minarchism": ["diag", ["#a624bc", "#e8b400"]],
+  "Communal Distributism": ["h2", ["#80921c", "#1fa9bd"]],
+  "Yangism": ["h2", ["#247abc", "#ffffff"]],
+  "Libertarian Social Democracy": ["xquad", ["#bc244d", "#1fa9bd"]],
+  "Cosmopolitan Distributism": ["xquad", ["#5424bc", "#111111"]],
+  "Cyber-Federalism": ["saltire", ["#bc7f24", "#1fa9bd"]],
+  "Neolibertarianism": ["saltire", ["#1c9286", "#e8b400"]],
+  "National Libertarianism": ["vband", ["#59921c", "#ffffff"]],
+  "Yarvinism": ["xquad", ["#bc2e24", "#7b2fbe"]],
+  "Landianism": ["rays", ["#1c9245", "#7b2fbe"]],
+  "Cyber-Libertarianism": ["chief", ["#8724bc", "#e8b400"]],
+  "Fusionism": ["chevron", ["#1c7692", "#e8b400"]],
+  "Minarcho-Avaritionism": ["rays", ["#bc246e", "#e8b400"]],
+  "Dark Enlightenment": ["bend", ["#31921c", "#f6c700"]],
+  "Mutualist Distributism": ["grid", ["#4b921c", "#ffffff"]],
+  "Left-Accelerationism": ["rays", ["#bc2478", "#1fa9bd"]],
+  "Right-Accelerationism": ["diag", ["#3b921c", "#7b2fbe"]],
+  "Effective Accelerationism": ["grid", ["#2924bc", "#f6c700"]],
+  "Unconditional Accelerationism": ["v2", ["#bc5424", "#e45d9c"]],
+  "Neo-Libertarian Falangism": ["bend", ["#1c9264", "#7b2fbe"]],
+  "Neo-Bolshevism": ["band", ["#7a921c", "#1fa9bd"]],
+  "Obliteration of the Self": ["border", ["#2473bc", "#c8102e"]],
+  "World State Fordism": ["border", ["#bc2445", "#1fa9bd"]],
+  "One State Benefactorism": ["ring", ["#5c24bc", "#f6c700"]],
+  "Cyberpunk Corpostatism": ["v3", ["#111111", "#f4f4f4", "#bc8724"]],
+  "Fireman Statism": ["band", ["#1c928c", "#f6c700"]],
+  "Soylentism": ["stripes", ["#bc2499", "#111111"]],
+  "Burgundian System": ["diagR", ["#53921c", "#7b2fbe"]]
+};
+const GROUP_LAYOUTS = {
+  "Third Position":['chevron','pall','pile','bend','tri','chief','lozenge','disc','base','border'],
+  "Reactionary":['canton','border','lozenge','chief','saltire','pile','disc','v3'],
+  "Conservative":['h3','canton','chief','border','base','v3','band','disc','plus'],
+  "Centrist":['v3','v2','band','ring','plus','lozenge','base','quad'],
+  "Centre-Left":['band','h2','ring','base','vband','chief','border','v2'],
+  "Liberal":['band','v2','chief','ring','lozenge','base','vband','border'],
+  "Socialist":['h2','canton','chief','base','ring','vband','pile'],
+  "Marxist":['solid','canton','border','pile','chief','ring'],
+  "Left-Libertarian":['diag','vband','ring','xquad','disc','bend','stripes'],
+  "Centre-Libertarian":['v3','v2','ring','plus','lozenge','base','stripes'],
+  "Right-Libertarian":['band','chief','lozenge','border','v2','disc','bend'],
+  "Left-Anarchist":['diag','diagR','bend','xquad'],
+  "Centre-Anarchist":['diag','diagR','bend','xquad','stripes'],
+  "Right-Anarchist":['diag','diagR','bend','lozenge'],
+  "Accelerationist":['rays','grid','bend','xquad'],
+  "Dystopian":['solid','border','grid','stripes','ring','rays','pile','disc'],
+  "Fictional":['canton','lozenge','pall','rays','xquad']
+};
+const shade = (hex, f) => { const n = parseInt(hex.slice(1), 16); const ch = k => Math.max(0, Math.min(255, Math.round(((n >> k) & 255) * f))); return '#' + [16,8,0].map(k => ch(k).toString(16).padStart(2,'0')).join(''); };
+const hsl2hex = c => { const m = c.match(/hsl\((\d+)\s+(\d+)%\s+(\d+)%\)/); if (!m) return c; let [h,s,l] = [+m[1], m[2]/100, m[3]/100]; const k = n => (n + h/30) % 12, a = s * Math.min(l, 1-l), f = n => Math.round(255 * (l - a * Math.max(-1, Math.min(k(n)-3, 9-k(n), 1)))); return '#' + [0,8,4].map(n => f(n).toString(16).padStart(2,'0')).join(''); };
+const lum = hex => { const n = parseInt(hex.slice(1), 16); return (.299*((n>>16)&255) + .587*((n>>8)&255) + .114*(n&255)) / 255; };
+const hueOf = hex => { const n = parseInt(hex.slice(1), 16), r = ((n>>16)&255)/255, g = ((n>>8)&255)/255, b = (n&255)/255, mx = Math.max(r,g,b), mn = Math.min(r,g,b), d = mx - mn;
+  if (!d) return -1; const h = mx === r ? ((g-b)/d) % 6 : mx === g ? (b-r)/d + 2 : (r-g)/d + 4; return Math.round((h*60 + 360) % 360); };
+// The second colour says something about the ideology's values
+function themeColor(id){
+  const has = (cat, ...vs) => id.v[CATEGORIES.findIndex(c => c.id === cat)].some(v => vs.includes(v));
+  if (has('eco','communism','state_socialism','syndicalism','market_socialism','cybernetic_planning')) return '#c8102e';
+  if (has('gov','theocracy') || has('nat','religious_identity') || has('cult','religious_traditionalism')) return '#d9b65a';
+  if (has('gov','absolute_monarchy','constitutional_monarchy','aristocracy')) return '#5b2a86';
+  if (has('tech','accelerationism','transhumanism','posthumanism','cosmism')) return '#1fa9bd';
+  if (has('tech','anti_civ','neo_luddism','appropriate_tech') || has('phil','ecocentrism')) return '#2e9e3e';
+  if (has('gov','anarchy','polycentric_law')) return '#151515';
+  if (has('nat','racial_nationalism','ethnic_nationalism','romantic_nationalism','cultural_nationalism')) return '#1d2b53';
+  if (has('eco','laissez_faire','free_market','counter_economics')) return '#e8b400';
+  return IDEOLOGY_GROUPS[id.g] || '#555';
+}
+const flagSig = f => [f.p, f.g || '-', f.c.map(x => { const h = hueOf(x); return h < 0 ? 'n' + Math.round(lum(x)*4) : Math.round(h/25) + ':' + Math.round(lum(x)*3); }).join(',')].join('|');
+const usedSig = new Set();
+// Hand-drawn real-world flags first, then real and hand-made layout flags
+IDEOS.forEach(id => { if (FLAG_ART[id.n]){ id.flag = {art: FLAG_ART[id.n]}; usedSig.add('art:' + id.n); } });
+IDEOS.forEach(id => {
+  const f = FLAGS[id.n]; if (!f || id.flag || (typeof FLAGS_GEN !== 'undefined' && FLAGS_GEN[id.n])) return;
+  id.flag = {p:f[0], c:f[1], g:null, pos:f[3] || 'c', gc:f[4] || '#fff'};
+  usedSig.add(flagSig(id.flag));
+});
+// Then the baked, optimiser-chosen flags (FLAGS_GEN), so no two flags look alike
+IDEOS.forEach(id => { const f = typeof FLAGS_GEN !== 'undefined' && FLAGS_GEN[id.n]; if (f && !id.flag){ id.flag = {p:f[0], c:f[1], g:null, pos:'c', gc:'#fff'}; usedSig.add(flagSig(id.flag)); } });
+// Then a unique generated flag for anyone still without one (e.g. ideologies you add later)
+const ALL_LAYOUTS = Object.keys(LAYOUTS).filter(k => !['h5','chev3','quad','tri'].includes(k));
+IDEOS.forEach(id => {
+  if (id.flag) return;
+  const c0 = hsl2hex(id.c), c1 = themeColor(id), light = lum(c0) > .62;
+  const c2 = light ? '#1a1a1a' : '#f4f4f4';
+  const seed = [...id.n].reduce((a,ch) => (a*31 + ch.charCodeAt(0)) >>> 0, 7);
+  const prefs = GROUP_LAYOUTS[id.g] || ['solid'];
+  const order = [...prefs.slice(seed % prefs.length), ...prefs.slice(0, seed % prefs.length), ...ALL_LAYOUTS];
+  for (const p of order){
+    const second = Math.abs(hueOf(c1) - hueOf(c0)) < 18 && lum(c1) > .2 ? c2 : c1;
+    const cols = {diag:[c0,second], diagR:[c0,second], h2:[c0,second], h3:[c0,c2,second], v2:[c0,second], v3:[second,c2,c0], band:[c0,c2],
+      vband:[c0,c2], chief:[c0,second], base:[c0,second], canton:[c0,second], chevron:[c0,second], ring:[c0,c2], disc:[c0,c2], border:[c0,second],
+      lozenge:[c0,c2], pile:[c0,second], pall:[c0,c2], rays:[c0,shade(c0,.72)], grid:[c0,second], stripes:[c0,second], bend:[c0,second],
+      cross:[c0,c2], plus:[c0,c2], saltire:[c0,c2], xquad:[c0,second], solid:[c0]}[p] || [c0, second];
+    const pos = p === 'chevron' || p === 'pall' ? 'h' : p === 'canton' ? 'k' : 'c';
+    const flag = {p, c:cols, g:null, pos, gc: ['ring','disc','lozenge'].includes(p) && pos === 'c' ? (light ? '#f4f4f4' : c0) : '#fff'};
+    if (p === 'disc') flag.pos = 'd';
+    if (!usedSig.has(flagSig(flag))){ id.flag = flag; usedSig.add(flagSig(flag)); break; }
+  }
+  // Without symbols, colours must do the work: shift the shade until the flag is unique
+  for (let k = 1; !id.flag && k < 40; k++){
+    const p = order[k % order.length], f = k % 2 ? 1 + k*.04 : 1 - k*.03;
+    const flag = {p, c:[shade(c0, f), c1 === c0 ? c2 : c1, c2], g:null, pos:'c', gc:'#fff'};
+    if (!usedSig.has(flagSig(flag))){ id.flag = flag; usedSig.add(flagSig(flag)); }
+  }
+  if (!id.flag) id.flag = {p:'solid', c:[c0], g:null, pos:'c', gc:'#fff'};
+});
+function flagSVG(id, ns){
+  // Real image: the drawn flag is shown first, and swapped for the image once it has loaded (see applyFlagImg)
+  const da = !ns && FLAG_IMG[id.n] ? ` data-img="${imgURL(FLAG_IMG[id.n]).replace(/&/g,'&amp;').replace(/"/g,'&quot;')}"` : '';
+  const img = '';
+  if (id.flag.art) return `<svg${da} ${ns ? 'xmlns="http://www.w3.org/2000/svg" ' : ''}viewBox="0 0 30 20" preserveAspectRatio="none"><g>${id.flag.art}</g>${img}</svg>`;
+  const {p, c, g, pos, gc} = id.flag;
+  let b = (LAYOUTS[p] || LAYOUTS.solid)(c);
+  if (g && GLYPHS[g]){
+    const [cx, cy, sz] = pos === 'k' ? [6.5, 5, 7.5] : pos === 'h' ? [4.6, 10, 7] : pos === 'd' ? [10, 10, 8.5] : [15, 10, p === 'lozenge' || p === 'ring' ? 9.5 : 12.5];
+    const tr = `translate(${cx - sz/2} ${cy - sz/2}) scale(${sz/24})`;
+    b += `<g transform="${tr}" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="${GLYPHS[g]}" stroke="rgba(0,0,0,.45)" stroke-width="3.4"/><path d="${GLYPHS[g]}" stroke="${gc}" stroke-width="1.9" fill="${g === 'star' ? gc : 'none'}"/></g>`;
+  }
+  return `<svg${da} ${ns ? 'xmlns="http://www.w3.org/2000/svg" ' : ''}viewBox="0 0 30 20" preserveAspectRatio="none"><g>${b}</g>${img}</svg>`;
+}
+
+/* Swaps a drawn flag for its real image once the image has really loaded.
+   A deleted Reddit image comes back as a 130×60 placeholder, which counts as missing. */
+const IMG_STATE = {};
+function applyFlagImg(svg){
+  const u = svg.getAttribute('data-img'); if (!u) return;
+  const st = IMG_STATE[u];
+  if (st === 'ok'){
+    if (svg.querySelector('image')) return;
+    const NS = 'http://www.w3.org/2000/svg', bg = document.createElementNS(NS, 'rect'), im = document.createElementNS(NS, 'image');
+    bg.setAttribute('width', 30); bg.setAttribute('height', 20); bg.setAttribute('fill', '#fff');
+    [['href', u], ['x', 0], ['y', 0], ['width', 30], ['height', 20], ['preserveAspectRatio', 'none']].forEach(([k, v]) => im.setAttribute(k, v));
+    if (svg.firstElementChild) svg.firstElementChild.setAttribute('opacity', '0');
+    svg.append(bg, im);
+  } else if (!st){
+    IMG_STATE[u] = 'loading';
+    const i = new Image(); i.referrerPolicy = 'no-referrer';
+    i.onload = () => { IMG_STATE[u] = (i.naturalWidth === 130 && i.naturalHeight === 60) || i.naturalWidth < 8 ? 'bad' : 'ok';
+      document.querySelectorAll('svg[data-img]').forEach(x => { if (x.getAttribute('data-img') === u) applyFlagImg(x); }); };
+    i.onerror = () => { IMG_STATE[u] = 'bad'; };
+    i.src = u;
+  }
+}
+new MutationObserver(ms => { for (const m of ms) for (const n of m.addedNodes) if (n.nodeType === 1){
+  if (n.matches && n.matches('svg[data-img]')) applyFlagImg(n);
+  if (n.querySelectorAll) n.querySelectorAll('svg[data-img]').forEach(applyFlagImg);
+} }).observe(document.documentElement, {childList:true, subtree:true});
+document.querySelectorAll('svg[data-img]').forEach(applyFlagImg);
+const emblem = (id, size, cls) => `<span class="emb flag ${cls || ''}" style="--c:${id.c};--rc:${TIERS[id.tier].c};--s:${size}px" aria-hidden="true">${flagSVG(id)}</span>`;
+const emblemOld = (id, size, cls) => `<span class="emb ${cls || ''}" style="--c:${id.c};--rc:${TIERS[id.tier].c};--s:${size}px" aria-hidden="true"><i><svg viewBox="0 0 24 24"><path d="${GLYPHS[id.gl]}"/></svg></i></span>`;
 const rarHTML = id => `<em class="rar t${id.tier}" style="--rc:${TIERS[id.tier].c}">${'★'.repeat(id.tier+1)} ${esc(TIER_NAME[LANG][id.tier])}</em>`;
 
 /* ---------------- COLLECTION & ACHIEVEMENTS ---------------- */
@@ -2572,7 +3363,7 @@ Object.assign(STR.en, {
   mapBtn:"Political map", mapTitle:"Political map", seeMap:"See me on the map",
   mapLead:"Every ideology placed by its economic values (left to right) and its view of power (authoritarian to libertarian). Positions are worked out from each ideology's values, so they're approximate. Tap a dot to read about it.",
   mapLeft:"Left", mapRight:"Right", mapAuth:"Authoritarian", mapLib:"Libertarian", mapYou:"You", mapNoYou:"Take the quiz to see where you are on the map.", mapAll:"Show all",
-  leadsTo:"Leads to: {x}", whyLabel:"What does this mean?", soundOn:"Sound on", soundOff:"Sound off"
+  leadsTo:"Leads to: {x}", whyLabel:"What does this mean?", soundOn:"Sound on", soundOff:"Sound off", themeLight:"Light mode (click for dark)", themeDark:"Dark mode (click for light)"
 });
 Object.assign(STR.ru, {
   shareBtn:"Поделиться картинкой", shareTitle:"Карточка результата", shareHint:"Сохраните или скопируйте её и опубликуйте где угодно.", download:"Скачать", copyImg:"Копировать картинку",
@@ -2582,7 +3373,7 @@ Object.assign(STR.ru, {
   mapBtn:"Политическая карта", mapTitle:"Политическая карта", seeMap:"Показать меня на карте",
   mapLead:"Каждая идеология расположена по экономическим ценностям (слева направо) и отношению к власти (от авторитаризма к либертарианству). Положение вычисляется из ценностей идеологии, поэтому оно приблизительное. Нажмите на точку, чтобы прочитать о ней.",
   mapLeft:"Левые", mapRight:"Правые", mapAuth:"Авторитаризм", mapLib:"Либертарианство", mapYou:"Вы", mapNoYou:"Пройдите тест, чтобы увидеть себя на карте.", mapAll:"Показать все",
-  leadsTo:"Ведёт к: {x}", whyLabel:"Что это значит?", soundOn:"Звук включён", soundOff:"Звук выключен"
+  leadsTo:"Ведёт к: {x}", whyLabel:"Что это значит?", soundOn:"Звук включён", soundOff:"Звук выключен", themeLight:"Светлая тема (нажмите для тёмной)", themeDark:"Тёмная тема (нажмите для светлой)"
 });
 ACH.push({id:'daily', ok:e => e && e.daily});
 ACH_TXT.en.daily = ['Daily hunter','Get the Ideology of the Day as your top match.'];
@@ -2591,6 +3382,13 @@ ACH_TXT.ru.daily = ['Охотник дня','Получите идеологию
 /* ---------------- SOUND (made in the browser, no files) ---------------- */
 let SOUND = false, AC = null;
 try { SOUND = localStorage.getItem('hexavalues-sound') === '1'; } catch(e){}
+let THEME = null;
+try { THEME = localStorage.getItem('hexavalues-theme'); } catch(e){}
+if (THEME !== 'light' && THEME !== 'dark') THEME = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+document.documentElement.dataset.theme = THEME;
+const SUN_I = SVG('<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>');
+const MOON_I = SVG('<path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z"/>');
+function drawTheme(){ const b = $('themeBtn'); b.innerHTML = THEME === 'dark' ? MOON_I : SUN_I; b.title = t(THEME === 'dark' ? 'themeDark' : 'themeLight'); b.setAttribute('aria-label', b.title); }
 const SPK_ON = SVG('<path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/>');
 const SPK_OFF = SVG('<path d="M11 5 6 9H3v6h3l5 4z"/><path d="m16 9 6 6M22 9l-6 6"/>');
 function tone(f, at, dur, type, vol){
@@ -3085,11 +3883,11 @@ async function makeShare(){
   const pw = cx.measureText(top.pct + '%').width;
   cx.fillStyle = '#9aa0b2'; cx.font = '700 24px "Plus Jakarta Sans", system-ui, sans-serif'; cx.fillText(t('match', {p: top.pct}).replace(/\d+%/, '').trim(), 60 + pw + 16, y + 112);
   cx.fillText(t('collectionN', {f: foundCount(), n: IDEOS.length}), 60, 580);
-  const hex = (x0, y0, r) => { cx.beginPath(); for (let a = 0; a < 6; a++){ const an = Math.PI/3*a - Math.PI/2; cx[a ? 'lineTo' : 'moveTo'](x0 + r*Math.cos(an), y0 + r*Math.sin(an)); } cx.closePath(); };
-  const ex = 525, ey = 470;
-  hex(ex, ey, 74); cx.fillStyle = col; cx.fill();
-  hex(ex, ey, 68); const eg = cx.createLinearGradient(ex-68, ey-68, ex+68, ey+68); eg.addColorStop(0, top.c); eg.addColorStop(1, '#111'); cx.fillStyle = top.c; cx.fill(); cx.fillStyle = eg; cx.globalAlpha = .45; cx.fill(); cx.globalAlpha = 1;
-  cx.save(); cx.translate(ex - 36, ey - 36); cx.scale(3, 3); cx.strokeStyle = '#fff'; cx.lineWidth = 1.7; cx.lineCap = 'round'; cx.lineJoin = 'round'; cx.stroke(new Path2D(GLYPHS[top.gl])); cx.restore();
+  const fimg = new Image(); fimg.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(flagSVG(top, true));
+  await new Promise(res => { fimg.onload = res; fimg.onerror = res; });
+  const fx = 430, fy = 395, fw = 180, fh = 120;
+  rr(cx, fx-5, fy-5, fw+10, fh+10, 14); cx.fillStyle = col; cx.fill();
+  cx.save(); rr(cx, fx, fy, fw, fh, 10); cx.clip(); try { cx.drawImage(fimg, fx, fy, fw, fh); } catch(e){} cx.restore();
   rr(cx, 640, 40, 520, 550, 28); cx.fillStyle = 'rgba(255,255,255,.06)'; cx.fill(); cx.strokeStyle = 'rgba(255,255,255,.1)'; cx.lineWidth = 2; cx.stroke();
   cx.fillStyle = '#9aa0b2'; cx.font = '900 18px "Plus Jakarta Sans", system-ui, sans-serif'; cx.fillText(t('shareVals'), 670, 82);
   CATEGORIES.forEach((c,k) => {
@@ -3121,6 +3919,7 @@ $('shareDlg').onclick = e => { if (e.target === $('shareDlg')) $('shareDlg').clo
 $('rival').onclick = e => { const b = e.target.closest('[data-i]'); if (b) openIdeo(+b.dataset.i); };
 $('dRel').onclick = e => { const b = e.target.closest('[data-i]'); if (b) openIdeo(+b.dataset.i); };
 $('daily').onclick = e => { const b = e.target.closest('[data-i]'); if (b) openIdeo(+b.dataset.i); };
+$('themeBtn').onclick = () => { THEME = THEME === 'dark' ? 'light' : 'dark'; document.documentElement.dataset.theme = THEME; try { localStorage.setItem('hexavalues-theme', THEME); } catch(e){} drawTheme(); if (document.querySelector('.view.on').id === 'mapv') renderMap(true); };
 $('sndBtn').onclick = () => { SOUND = !SOUND; try { localStorage.setItem('hexavalues-sound', SOUND ? '1' : '0'); } catch(e){} drawSnd(); sfx('ach'); };
 
 /* ---------------- ALL VALUES ---------------- */
@@ -3141,7 +3940,7 @@ function copyText(){
 
 /* ---------------- HOME ---------------- */
 function renderHome(){
-  renderDaily(); drawSnd();
+  renderDaily(); drawSnd(); drawTheme();
   $('dexBtn').textContent = t('dexBtn', {f: foundCount(), n: IDEOS.length});
   $('catList').innerHTML = CATEGORIES.map(c => {
     const ids = Object.keys(c.vals), more = ids.length - 3;
