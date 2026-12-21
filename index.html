@@ -178,6 +178,30 @@ a.btn.main{color:var(--bg)}
 .others .on{display:inline-flex;align-items:center;flex-wrap:wrap;gap:2px}
 .cr button{display:flex!important;align-items:center;flex-wrap:wrap}.cr small{order:3;margin-left:auto!important}.cr .b2{order:4;flex-basis:100%}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* importance step, close call, links, history, comparing */
+.impv{text-align:center;margin:-8px 0 14px;color:var(--mute);font-weight:700}
+.impv b{display:inline-block;color:#fff;padding:3px 12px;border-radius:999px;margin-left:4px}
+.answers button.imp{display:flex;align-items:center;gap:14px}
+.impd{font-size:13px;letter-spacing:2px;opacity:.85;flex:none}
+.impl{display:block;margin-top:10px;font-size:12.5px;font-weight:700;color:var(--mute);letter-spacing:.01em}
+.impl.i4{color:#e0453a}.impl.i3{color:#9a5fd9}
+.closec{margin:10px auto 0;font-size:14px;font-weight:700;color:#d08a10}.closec:empty{display:none}
+.khint{text-align:center;color:var(--mute);font-size:13px;margin:14px 0 0}
+@media (hover:none){.khint{display:none}}
+.cmpbox{display:flex;gap:8px;max-width:620px}.cmpbox .search{margin:0;max-width:none;flex:1}.cmpbox .btn{flex:none}
+.compat{text-align:center;padding:22px;margin-top:16px}.compat p{margin:10px auto 0;max-width:520px;color:var(--mute)}
+.agr{--p:50;width:150px;height:150px;margin:0 auto;border-radius:50%;display:grid;place-content:center;background:radial-gradient(closest-side,var(--bg) 78%,transparent 79%),conic-gradient(#2f9e57 calc(var(--p)*1%),var(--soft) 0)}
+.agr b{font-size:38px;line-height:1;letter-spacing:-.03em}.agr span{font-size:12.5px;font-weight:700;color:var(--mute);max-width:110px}
+.ctable{padding:8px 18px;margin-top:16px}
+.crow{display:grid;grid-template-columns:minmax(0,13em) minmax(0,1fr) minmax(0,1.3fr);gap:10px;align-items:center;padding:10px 0;border-top:1px solid var(--line);font-size:14px;font-weight:700}
+.crow.one{grid-template-columns:minmax(0,13em) minmax(0,1fr)}
+.crow:first-child{border-top:0}.crow.ch{color:var(--mute);font-size:12.5px;padding:6px 0}
+.crow>span:first-child{color:var(--mute);display:flex;align-items:center;gap:8px}
+.crow em{display:inline-block;font-style:normal;color:#fff;padding:3px 11px;border-radius:12px;line-height:1.35;font-size:13px;margin:2px 0}
+.crow em small{opacity:.8;font-size:9px;letter-spacing:1px}
+.crow em.sk{background:var(--soft);color:var(--mute)}
+@media (max-width:640px){.crow{grid-template-columns:1fr 1fr}.crow.one{grid-template-columns:1fr}.crow>span:first-child{grid-column:1/-1}.crow.ch{display:none}.cmpbox{flex-direction:column}}
 </style>
 </head>
 <body>
@@ -282,6 +306,17 @@ a.btn.main{color:var(--bg)}
     <button class="btn" id="backBtn" data-t="back">← Back</button>
     <button class="btn" id="skipBtn" data-t="skip">Skip this category</button>
   </div>
+  <p class="khint" data-t="keysHint">Tip: press 1–9 to answer, Backspace to go back.</p>
+</section>
+<section id="shared" class="view">
+  <h1 class="sm" id="shTitle">Shared result</h1>
+  <div class="card match"><span id="sEmb" style="cursor:pointer"></span><small id="sSmall"></small><b id="sName" style="cursor:pointer"></b><em class="tag" id="sGroup"></em><div class="pct" id="sPct"></div></div>
+  <div class="card compat" id="sCompat"></div>
+  <div class="card ctable" id="sTable"></div>
+  <div class="btns">
+    <button class="btn main sh" id="sMine" data-t="shMine">Back to my results</button>
+    <button class="btn sh" id="sTake" data-t="shTake">Take the quiz</button>
+  </div>
 </section>
 
 <!-- ============ RESULTS ============ -->
@@ -327,15 +362,21 @@ a.btn.main{color:var(--bg)}
 </style>
 <section id="results" class="view">
   <h1 class="sm" data-t="resTitle">Your results</h1>
-  <div class="card match tilt"><span id="mEmb"></span><small data-t="closest">Closest match</small><b id="mName"></b><em class="tag" id="mGroup"></em><em class="rar" id="mRar"></em><em class="newb" id="mNew"></em><div class="pct" id="mPct"></div><div class="desc" id="mDesc"></div></div>
+  <div class="card match tilt"><span id="mEmb"></span><small data-t="closest">Closest match</small><b id="mName"></b><em class="tag" id="mGroup"></em><em class="rar" id="mRar"></em><em class="newb" id="mNew"></em><div class="pct" id="mPct"></div><p class="closec" id="mClose"></p><div class="desc" id="mDesc"></div></div>
   <h2 data-t="yourVals">Your values</h2>
   <div class="vgrid" id="myVals"></div>
   <h2 data-t="others">Other close matches</h2>
   <div class="others" id="others"></div>
   <h2 data-t="opposite">Your political opposite</h2>
   <div id="rival"></div>
+  <h2 data-t="cmpTitle">Compare with a friend</h2>
+  <div class="cmpbox"><input class="search" id="cmpIn" type="url" data-tp="cmpPh" placeholder="Paste a friend's result link…" aria-label="Friend's result link"><button class="btn main sh" id="cmpGo" data-t="cmpGo">Compare</button></div>
+  <p class="mapnote" id="cmpMsg"></p>
+  <h2 id="histH" data-t="histTitle">Your past results</h2>
+  <div class="others" id="histList"></div>
   <div class="btns">
-    <button class="btn main sh" id="shareBtn" data-t="shareBtn">Share image</button>
+    <button class="btn main sh" id="linkBtn" data-t="linkBtn">Copy result link</button>
+    <button class="btn sh" id="shareBtn" data-t="shareBtn">Share image</button>
     <button class="btn sh" id="mapBtn2" data-t="seeMap">See me on the map</button>
     <button class="btn sh" id="retakeBtn" data-t="retake">Retake the quiz</button>
     <button class="btn sh" id="copyBtn" data-t="copy">Copy my results</button>
@@ -1663,6 +1704,13 @@ const STR = {
     how2:"At the end you see your value in every category, and the quiz compares them with the values of {n} ideologies. A matching value counts fully; a similar value from the same family counts as half.",
     how3:"This quiz is just for fun. No test can sum up anyone's views exactly.",
     back:"← Back", skip:"Skip this category",
+    impQ:"How much does this matter to you?", impYour:"Your answer:", imp1:"Not very important", imp2:"Somewhat important", imp3:"Very important", imp4:"It's a core belief",
+    impTag1:"Minor issue", impTag2:"Matters somewhat", impTag3:"Very important", impTag4:"Core belief",
+    keysHint:"Tip: press 1–9 to answer, Backspace to go back.", closeCall:"Close call: {x} is right behind at {p}%.",
+    linkBtn:"Copy result link", linkCopied:"Link copied!", cmpTitle:"Compare with a friend", cmpPh:"Paste a friend's result link…", cmpGo:"Compare", cmpBad:"That link doesn't contain a Hexavalues result.",
+    histTitle:"Your past results", histNow:"latest", histFrom:"Your result from {d}", shTitle:"Shared result", shTheir:"Their closest match", shThem:"Them", shThen:"Then", shYou:"You",
+    shCompat:"agreement", shNoYou:"Take the quiz to see how much you agree with this person.", shSelf:"This is your own current result.", shTake:"Take the quiz", shMine:"Back to my results",
+    agrHi:"You think alike on most things.", agrMid:"You agree on some things and clash on others.", agrLo:"You see the world very differently.",
     resTitle:"Your results", closest:"Closest match", yourVals:"Your values", others:"Other close matches",
     retake:"Retake the quiz", copy:"Copy my results", copied:"Copied!", copyFail:"Copy failed", allIdeos:"See all ideologies",
     valsTitle:"All values",
@@ -1689,6 +1737,13 @@ const STR = {
     how2:"В конце вы увидите свою ценность в каждой категории, а тест сравнит их с ценностями {n} идеологий. Совпадающая ценность засчитывается полностью, похожая ценность из того же семейства — наполовину.",
     how3:"Этот тест сделан для развлечения. Никакой тест не может точно описать чьи-либо взгляды.",
     back:"← Назад", skip:"Пропустить категорию",
+    impQ:"Насколько это для вас важно?", impYour:"Ваш ответ:", imp1:"Не очень важно", imp2:"Довольно важно", imp3:"Очень важно", imp4:"Это мой главный принцип",
+    impTag1:"Второстепенно", impTag2:"Довольно важно", impTag3:"Очень важно", impTag4:"Главный принцип",
+    keysHint:"Подсказка: нажимайте 1–9, чтобы ответить, и Backspace, чтобы вернуться.", closeCall:"Почти ничья: {x} отстаёт совсем немного — {p}%.",
+    linkBtn:"Скопировать ссылку на результат", linkCopied:"Ссылка скопирована!", cmpTitle:"Сравнить с другом", cmpPh:"Вставьте ссылку на результат друга…", cmpGo:"Сравнить", cmpBad:"В этой ссылке нет результата Гексаценностей.",
+    histTitle:"Ваши прошлые результаты", histNow:"последний", histFrom:"Ваш результат от {d}", shTitle:"Результат по ссылке", shTheir:"Их ближайшее совпадение", shThem:"Они", shThen:"Тогда", shYou:"Вы",
+    shCompat:"совпадение взглядов", shNoYou:"Пройдите тест, чтобы узнать, насколько ваши взгляды совпадают.", shSelf:"Это ваш собственный текущий результат.", shTake:"Пройти тест", shMine:"К моим результатам",
+    agrHi:"Вы думаете одинаково почти во всём.", agrMid:"В чём-то вы согласны, а в чём-то спорите.", agrLo:"Вы смотрите на мир совсем по-разному.",
     resTitle:"Ваши результаты", closest:"Ближайшее совпадение", yourVals:"Ваши ценности", others:"Другие близкие совпадения",
     retake:"Пройти заново", copy:"Скопировать результаты", copied:"Скопировано!", copyFail:"Не удалось скопировать", allIdeos:"Все идеологии",
     valsTitle:"Все ценности",
@@ -2394,6 +2449,7 @@ function applyStatic(){
   document.title = t('title');
   document.querySelectorAll('[data-t]').forEach(el => el.textContent = t(el.dataset.t, {n: IDEOS.length}));
   $('search').placeholder = t('searchPh');
+  document.querySelectorAll('[data-tp]').forEach(el => { el.placeholder = t(el.dataset.tp); el.setAttribute('aria-label', t(el.dataset.tp)); });
   $('search').setAttribute('aria-label', t('searchPh'));
   document.querySelector('.rain').textContent = t('title');
   document.querySelectorAll('.lang button[data-lang]').forEach(b => b.classList.toggle('on', b.dataset.lang === LANG));
@@ -2413,6 +2469,7 @@ function setLang(l){
   else if (v === 'custom') renderCustom(true);
   else if (v === 'dex') renderDex(true);
   else if (v === 'mapv') renderMap(true);
+  else if (v === 'shared' && sharedCode) openShared(sharedCode, sharedFrom);
   if ($('reveal').classList.contains('on')) hideReveal();
   if ($('dlg').open && openIdx != null) openIdeo(openIdx);
 }
@@ -3548,7 +3605,11 @@ function showReveal(id, pct, isNew){
 }
 function hideReveal(){ $('reveal').classList.remove('on'); if (confettiStop) confettiStop(); }
 
-let answers = {}, ci = 0, node = 'root', hist = [], openIdx = null;
+let answers = {}, weights = {}, ci = 0, node = 'root', hist = [], openIdx = null;
+/* How much each answer matters: 1 = not very (×0.5), 2 = somewhat (×1), 3 = very (×1.5), 4 = core belief (×2) */
+const IMP_W = {1: .5, 2: 1, 3: 1.5, 4: 2};
+const wOf = (W, id) => IMP_W[W[id]] || 1;
+const resetQuiz = () => { answers = {}; weights = {}; ci = 0; node = 'root'; hist = []; };
 
 function show(v, keepScroll){
   document.querySelectorAll('.view').forEach(s => s.classList.toggle('on', s.id===v));
@@ -3559,13 +3620,23 @@ function show(v, keepScroll){
 /* ---------------- QUIZ ---------------- */
 function renderQ(){
   if (ci >= CATEGORIES.length){ renderResults(false, true); return; }
-  const c = CATEGORIES[ci], opts = c.tree[node][1];
+  const c = CATEGORIES[ci];
   $('dots').innerHTML = CATEGORIES.map((x,i) => `<span class="${i<ci?'done':i===ci?'now':''}">${icon(x)}${esc(cName(x))}</span>`).join('');
   $('qnum').textContent = t('catOf', {a: ci+1, b: CATEGORIES.length});
   $('qcat').innerHTML = `${icon(c)}${esc(cName(c))}`;
   $('progBar').style.width = (ci/CATEGORIES.length*100)+'%';
-  $('qtext').textContent = qText(c, node);
+  const imp = node === '__imp';
+  $('qtext').textContent = imp ? t('impQ') : qText(c, node);
   $('qtext').classList.remove('pop'); void $('qtext').offsetWidth; $('qtext').classList.add('pop');
+  $('skipBtn').style.display = imp ? 'none' : '';
+  $('backBtn').style.visibility = hist.length ? 'visible' : 'hidden';
+  if (imp){
+    const u = answers[c.id];
+    $('opts').innerHTML = `<div class="impv">${esc(t('impYour'))} <b style="background:${c.vals[u].c}">${esc(vName(c,u))}</b></div>` +
+      [1,2,3,4].map((k,j) => `<div class="optw"><button class="sh pop imp" data-imp="${k}" style="--c:${['#7c8597','#3a8fd9','#7a3fbf','#e0453a'][j]};animation-delay:${j*45}ms"><span class="impd">${'●'.repeat(k)}${'○'.repeat(4-k)}</span>${esc(t('imp'+k))}</button></div>`).join('');
+    save(); return;
+  }
+  const opts = c.tree[node][1];
   $('opts').innerHTML = opts.map((o,k) =>
     `<div class="optw"><button class="sh pop" data-k="${k}" style="--c:${PAL[k%PAL.length]};animation-delay:${k*45}ms">${esc(oText(c,node,k))}</button><button class="why" data-w="${k}" title="${esc(t('whyLabel'))}" aria-label="${esc(t('whyLabel'))}" aria-expanded="false">?</button></div>`).join('');
   $('backBtn').style.visibility = hist.length ? 'visible' : 'hidden';
@@ -3573,35 +3644,41 @@ function renderQ(){
 }
 function choose(k){
   const c = CATEGORIES[ci], next = c.tree[node][1][k][1];
-  hist.push({ci, node, answers:{...answers}});
+  hist.push({ci, node, answers:{...answers}, weights:{...weights}});
   if (next[0] === '#') node = next.slice(1);
-  else { answers[c.id] = next; ci++; node = 'root'; }
+  else { answers[c.id] = next; node = '__imp'; }
+  renderQ();
+}
+function chooseImp(k){
+  const c = CATEGORIES[ci];
+  hist.push({ci, node, answers:{...answers}, weights:{...weights}});
+  weights[c.id] = k; ci++; node = 'root';
   renderQ();
 }
 function skipCat(){
-  hist.push({ci, node, answers:{...answers}});
+  hist.push({ci, node, answers:{...answers}, weights:{...weights}});
   answers[CATEGORIES[ci].id] = null; ci++; node = 'root';
   renderQ();
 }
 function back(){
   const h = hist.pop(); if (!h) return;
-  ci = h.ci; node = h.node; answers = h.answers;
+  ci = h.ci; node = h.node; answers = h.answers; weights = h.weights || {};
   renderQ();
 }
 
 /* ---------------- MATCHING ---------------- */
-function score(ideo){
-  let s = 0, n = 0; const m = [];
+function score(ideo, A = answers, W = weights){
+  let s = 0, n = 0, cnt = 0; const m = [];
   CATEGORIES.forEach((c,i) => {
-    const u = answers[c.id]; if (!u || !c.vals[u]) return;
-    n++;
+    const u = A[c.id]; if (!u || !c.vals[u]) return;
+    const w = wOf(W, c.id); n += w; cnt++;
     const iv = ideo.v[i];
-    s += aff(c, iv, u);
+    s += w * aff(c, iv, u);
     m[i] = iv.includes(u) ? 2 : iv.some(x => c.vals[x].f === c.vals[u].f) ? 1 : 0;
   });
-  return {pct: n ? Math.round(s/n*100) : 0, m, cnt: n};
+  return {pct: n ? Math.round(s/n*100) : 0, m, cnt};
 }
-const ranked = () => IDEOS.map((id,i) => ({...id, i, ...score(id)})).sort((a,b) => b.pct-a.pct || a.n.localeCompare(b.n));
+const ranked = (A, W) => IDEOS.map((id,i) => ({...id, i, ...score(id, A, W)})).sort((a,b) => b.pct-a.pct || a.n.localeCompare(b.n));
 const answeredCount = () => CATEGORIES.filter(c => answers[c.id] && c.vals[answers[c.id]]).length;
 
 /* ---------------- RESULTS ---------------- */
@@ -3626,12 +3703,14 @@ function renderResults(keepScroll, fresh){
   $('mGroup').style.display = ''; $('mGroup').textContent = gName(top.g);
   $('mGroup').style.background = IDEOLOGY_GROUPS[top.g] || '#777';
   $('mPct').textContent = t('match', {p: top.pct});
+  $('mClose').textContent = r[1] && top.pct - r[1].pct <= 2 ? t('closeCall', {x: iName(r[1]), p: r[1].pct}) : '';
   $('mDesc').innerHTML = paras(iDesc(top));
   $('myVals').innerHTML = CATEGORIES.map((c,i) => {
     const u = answers[c.id];
     if (!u || !c.vals[u]) return `<div class="card vc"><small><span>${icon(c)}${esc(cName(c))}</span></small><b style="color:var(--mute)">${esc(t('skipped'))}</b><p>${esc(t('notCounted'))}</p></div>`;
     const mk = top.m[i]===2 ? `<i class="mk y">${esc(t('same'))}</i>` : top.m[i]===1 ? `<i class="mk h">${esc(t('similar'))}</i>` : `<i class="mk n">${esc(t('different'))}</i>`;
-    return `<div class="card vc" style="border-top:5px solid ${c.vals[u].c}"><small><span>${icon(c)}${esc(cName(c))}</span>${mk}</small><b>${esc(vName(c,u))}</b><p>${esc(vDesc(c,u))}</p></div>`;
+    const iw = weights[c.id] || 2;
+    return `<div class="card vc" style="border-top:5px solid ${c.vals[u].c}"><small><span>${icon(c)}${esc(cName(c))}</span>${mk}</small><b>${esc(vName(c,u))}</b><p>${esc(vDesc(c,u))}</p><span class="impl i${iw}">${'●'.repeat(iw)}${'○'.repeat(4-iw)} ${esc(t('impTag'+iw))}</span></div>`;
   }).join('');
   $('others').innerHTML = r.slice(1,9).map(o =>
     `<div class="card" data-i="${o.i}" style="border-left:6px solid ${o.c};cursor:pointer"><span class="on">${emblem(o, 30)}${esc(iName(o))} <i style="background:${IDEOLOGY_GROUPS[o.g]}">${esc(gName(o.g))}</i></span><span>${esc(t('match',{p:o.pct}))}</span></div>`).join('');
@@ -3640,7 +3719,78 @@ function renderResults(keepScroll, fresh){
   const seed = Object.values(answers).join('').split('').reduce((a,ch) => a + ch.charCodeAt(0), 0);
   const opp = lows[seed % lows.length];
   $('rival').innerHTML = `<div class="card rival" data-i="${opp.i}" style="--k:${opp.c}"><span class="vsw">${emblem(opp, 56)}<span class="vs">VS</span></span><div><b>${esc(iName(opp))}</b><em class="tag" style="background:${IDEOLOGY_GROUPS[opp.g]}">${esc(gName(opp.g))}</em><p>${esc(firstSentence(iDesc(opp)))}</p></div><span class="pc">${esc(t('match',{p:opp.pct}))}</span></div>`;
-  if (fresh){ showReveal(top, top.pct, isNew); checkAch({via:'quiz', pct: top.pct, daily: isDaily}, 1600); }
+  if (fresh){ addHistory(top); showReveal(top, top.pct, isNew); checkAch({via:'quiz', pct: top.pct, daily: isDaily}, 1600); }
+  drawHistory(); $('cmpMsg').textContent = '';
+}
+
+
+/* ---------------- RESULT LINKS, HISTORY & COMPARING ----------------
+   A result is stored as a 22-character code: for each category, the value's position (base 36, or "_" if skipped)
+   followed by the importance (1-4). It goes after #r= in the page address, so anyone opening the link sees it. */
+const VKEYS = CATEGORIES.map(c => Object.keys(c.vals));
+function encodeRes(A = answers, W = weights){
+  return CATEGORIES.map((c,i) => { const k = A[c.id] && c.vals[A[c.id]] ? VKEYS[i].indexOf(A[c.id]) : -1;
+    return k < 0 ? '_0' : k.toString(36) + (W[c.id] || 2); }).join('');
+}
+function decodeRes(code){
+  const m = String(code || '').match(/(?:#r=|^)([0-9a-z_]{22})(?![0-9a-z_])/i); if (!m) return null;
+  const s = m[1].toLowerCase(), A = {}, W = {};
+  CATEGORIES.forEach((c,i) => { const ch = s[2*i], w = +s[2*i+1];
+    if (ch !== '_'){ const v = VKEYS[i][parseInt(ch, 36)]; if (v){ A[c.id] = v; if (w >= 1 && w <= 4) W[c.id] = w; } } });
+  return Object.keys(A).length ? {A, W, code: s} : null;
+}
+const resLink = code => location.href.split('#')[0] + '#r=' + code;
+const myDone = () => ci >= CATEGORIES.length && answeredCount() > 0;
+
+let HIST = [];
+try { HIST = JSON.parse(localStorage.getItem('hexavalues-hist')) || []; } catch(e){}
+function addHistory(top){
+  const code = encodeRes();
+  if (HIST.length && HIST[0].c === code) return;
+  HIST.unshift({t: Date.now(), c: code, n: top.n, p: top.pct});
+  HIST = HIST.slice(0, 20);
+  try { localStorage.setItem('hexavalues-hist', JSON.stringify(HIST)); } catch(e){}
+}
+const fmtDate = ms => new Date(ms).toLocaleDateString(LANG === 'ru' ? 'ru-RU' : 'en-GB', {day:'numeric', month:'short', year:'numeric'});
+function drawHistory(){
+  const cur = encodeRes(), list = HIST.filter(h => IDEOS.some(x => x.n === h.n)).slice(0, 8);
+  $('histH').style.display = list.length > 1 ? '' : 'none';
+  $('histList').innerHTML = list.length > 1 ? list.map((h,k) => { const id = IDEOS.find(x => x.n === h.n);
+    return `<div class="card" data-h="${k}" style="border-left:6px solid ${id.c};cursor:pointer"><span class="on">${emblem(id, 30)}${esc(iName(id))}${h.c === cur ? ` <i style="background:var(--ink);color:var(--bg)">${esc(t('histNow'))}</i>` : ''}</span><span>${esc(fmtDate(h.t))} · ${h.p}%</span></div>`; }).join('') : '';
+}
+// How much two people agree: same value = 1, same family = 0.5, weighted by how much both care
+function agreement(A1, W1, A2, W2){
+  let s = 0, n = 0; const rows = [];
+  CATEGORIES.forEach((c,i) => { const a = A1[c.id], b = A2[c.id];
+    if (!a || !b || !c.vals[a] || !c.vals[b]){ rows[i] = null; return; }
+    const w = (wOf(W1, c.id) + wOf(W2, c.id)) / 2, v = a === b ? 1 : c.vals[a].f === c.vals[b].f ? .5 : 0;
+    s += w * v; n += w; rows[i] = v; });
+  return {pct: n ? Math.round(s/n*100) : null, rows};
+}
+let sharedCode = null, sharedFrom = 'link';
+function openShared(code, from){
+  const d = decodeRes(code); if (!d) return false;
+  sharedCode = d.code; sharedFrom = from;
+  const r = ranked(d.A, d.W), top = r[0];
+  const h = from === 'hist' ? HIST.find(x => x.c === d.code) : null;
+  $('shTitle').textContent = h ? t('histFrom', {d: fmtDate(h.t)}) : t('shTitle');
+  $('sEmb').innerHTML = emblem(top, 96, 'big'); $('sEmb').dataset.i = top.i;
+  $('sSmall').textContent = t(h ? 'closest' : 'shTheir');
+  $('sName').textContent = iName(top); $('sName').dataset.i = top.i;
+  $('sGroup').textContent = gName(top.g); $('sGroup').style.background = IDEOLOGY_GROUPS[top.g];
+  $('sPct').textContent = t('match', {p: top.pct});
+  const mine = myDone() && encodeRes() !== d.code, ag = mine ? agreement(answers, weights, d.A, d.W) : null;
+  $('sCompat').innerHTML = mine && ag.pct !== null
+    ? `<div class="agr" style="--p:${ag.pct}"><b>${ag.pct}%</b><span>${esc(t('shCompat'))}</span></div><p>${esc(t(ag.pct >= 75 ? 'agrHi' : ag.pct >= 45 ? 'agrMid' : 'agrLo'))}</p>`
+    : `<p>${esc(t(myDone() ? 'shSelf' : 'shNoYou'))}</p>`;
+  $('sTable').innerHTML = `<div class="crow ch"><span></span><span>${esc(t(h ? 'shThen' : 'shThem'))}</span>${mine ? `<span>${esc(t('shYou'))}</span>` : ''}</div>` + CATEGORIES.map((c,i) => {
+    const a = d.A[c.id], b = answers[c.id], chip = (u, w) => u && c.vals[u] ? `<em style="background:${c.vals[u].c}">${esc(vName(c,u))}${w ? ` <small>${'●'.repeat(w)}</small>` : ''}</em>` : `<em class="sk">${esc(t('skipped'))}</em>`;
+    const v = mine ? ag.rows[i] : undefined, mk = v === 1 ? `<i class="mk y">${esc(t('same'))}</i>` : v === .5 ? `<i class="mk h">${esc(t('similar'))}</i>` : v === 0 ? `<i class="mk n">${esc(t('different'))}</i>` : '';
+    return `<div class="crow${mine ? '' : ' one'}"><span>${icon(c)}${esc(cName(c))}</span><span>${chip(a, d.W[c.id])}</span>${mine ? `<span>${chip(b, weights[c.id])} ${mk}</span>` : ''}</div>`; }).join('');
+  $('sMine').style.display = myDone() ? '' : 'none';
+  $('sTake').textContent = t(myDone() ? 'retake' : 'shTake');
+  show('shared');
+  return true;
 }
 
 /* ---------------- ALL IDEOLOGIES ---------------- */
@@ -3974,7 +4124,7 @@ renderHome();
 
 /* ---------------- EVENTS ---------------- */
 document.querySelector('.lang').onclick = e => { const b = e.target.closest('button'); if (b) setLang(b.dataset.lang); };
-$('startBtn').onclick = () => { answers = {}; ci = 0; node = 'root'; hist = []; show('quiz'); renderQ(); };
+$('startBtn').onclick = () => { resetQuiz(); show('quiz'); renderQ(); };
 function leaves(c, next){ if (next[0] !== '#') return [next]; return c.tree[next.slice(1)][1].flatMap(o => leaves(c, o[1])); }
 $('opts').onclick = e => {
   const w = e.target.closest('.why');
@@ -3986,11 +4136,30 @@ $('opts').onclick = e => {
     wrap.insertAdjacentHTML('beforeend', `<div class="whyt">${esc(txt)}</div>`); w.setAttribute('aria-expanded','true');
     return;
   }
+  const im = e.target.closest('button[data-imp]'); if (im){ sfx('click'); chooseImp(+im.dataset.imp); return; }
   const b = e.target.closest('button[data-k]'); if (b){ sfx('click'); choose(+b.dataset.k); }
 };
+// Keyboard: 1-9 answer, Backspace / ← goes back
+addEventListener('keydown', e => {
+  if (view !== 'quiz' || e.ctrlKey || e.metaKey || e.altKey || /INPUT|TEXTAREA/.test(document.activeElement?.tagName)) return;
+  if (/^[1-9]$/.test(e.key)){ const b = $('opts').querySelectorAll('button[data-k],button[data-imp]')[+e.key - 1]; if (b){ e.preventDefault(); b.click(); } }
+  else if (e.key === 'Backspace' || e.key === 'ArrowLeft'){ e.preventDefault(); back(); }
+});
+$('linkBtn').onclick = async () => {
+  try { await navigator.clipboard.writeText(resLink(encodeRes())); $('linkBtn').textContent = t('linkCopied'); }
+  catch(e){ prompt(t('linkBtn'), resLink(encodeRes())); }
+  setTimeout(() => $('linkBtn').textContent = t('linkBtn'), 1600);
+};
+$('cmpGo').onclick = () => { if (!openShared($('cmpIn').value, 'link')) $('cmpMsg').textContent = t('cmpBad'); };
+$('cmpIn').addEventListener('keydown', e => { if (e.key === 'Enter') $('cmpGo').click(); });
+$('histList').onclick = e => { const b = e.target.closest('[data-h]'); if (b) openShared(HIST.filter(h => IDEOS.some(x => x.n === h.n))[+b.dataset.h].c, 'hist'); };
+$('sMine').onclick = () => { history.replaceState(null, '', location.href.split('#')[0]); renderResults(); };
+$('sTake').onclick = () => { history.replaceState(null, '', location.href.split('#')[0]); resetQuiz(); show('quiz'); renderQ(); };
+$('sEmb').onclick = $('sName').onclick = e => openIdeo(+e.currentTarget.dataset.i);
+addEventListener('hashchange', () => { if (/#r=/.test(location.hash)) openShared(location.hash, 'link'); });
 $('skipBtn').onclick = skipCat;
 $('backBtn').onclick = back;
-$('retakeBtn').onclick = () => { answers = {}; ci = 0; node = 'root'; hist = []; renderHome(); show('home'); };
+$('retakeBtn').onclick = () => { resetQuiz(); renderHome(); show('home'); };
 $('allBtn').onclick = renderAll;
 $('allBtn2').onclick = renderAll;
 $('valsBtn').onclick = () => renderVals();
@@ -4026,14 +4195,17 @@ document.addEventListener('pointermove', e => {
 let view = 'home';
 function save(){
   view = document.querySelector('.view.on').id;
-  try { localStorage.setItem('hexavalues2', JSON.stringify({view, answers, ci, node, hist})); } catch(e){}
+  try { localStorage.setItem('hexavalues2', JSON.stringify({view, answers, weights, ci, node, hist, shared: sharedCode})); } catch(e){}
 }
 function start(d){
   if (!d || !d.view){ try { d = JSON.parse(localStorage.getItem('hexavalues2')) || {}; } catch(e){ d = {}; } }
   if (d.answers && typeof d.answers === 'object') answers = d.answers;
+  if (d.weights && typeof d.weights === 'object') weights = d.weights;
   if (Number.isInteger(d.ci) && d.ci >= 0 && d.ci <= CATEGORIES.length) ci = d.ci;
-  if (typeof d.node === 'string' && CATEGORIES[ci] && CATEGORIES[ci].tree[d.node]) node = d.node; else node = 'root';
+  if (typeof d.node === 'string' && CATEGORIES[ci] && (CATEGORIES[ci].tree[d.node] || (d.node === '__imp' && answers[CATEGORIES[ci].id]))) node = d.node; else node = 'root';
   if (Array.isArray(d.hist)) hist = d.hist;
+  if (/#r=/.test(location.hash) && openShared(location.hash, 'link')) return;
+  if (d.view === 'shared' && d.shared && openShared(d.shared, 'link')) return;
   if (d.view === 'quiz' && ci < CATEGORIES.length){ show('quiz'); renderQ(); }
   else if (d.view === 'results' && ci >= CATEGORIES.length) renderResults();
   else if (d.view === 'all') renderAll();
@@ -4042,7 +4214,7 @@ function start(d){
   else if (d.view === 'dex') renderDex();
   else if (d.view === 'mapv') renderMap();
 }
-window.claude?.hot?.snapshot(() => ({view, answers, ci, node, hist}));
+window.claude?.hot?.snapshot(() => ({view, answers, weights, ci, node, hist, shared: sharedCode}));
 window.claude?.hot?.ready ? window.claude.hot.ready(start) : start(window.claude?.hot?.data ?? {});
 }
 </script>
