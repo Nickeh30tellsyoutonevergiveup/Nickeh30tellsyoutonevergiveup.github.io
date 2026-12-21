@@ -7,12 +7,23 @@
 <title>Hexavalues</title>
 <meta name="claude:search" content="A Neovalues-style political ideology quiz. You answer branching multiple-choice questions in 11 categories (government, economy, technology, culture, social control, social change, foreign policy, nation, philosophy, territory, resources), get your value in each, and are matched to the closest of 277 ideologies, each with a long description. Includes browsable ideology and value lists. Modern glassy cards over a softly moving color background with shiny hover effects.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400..900&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#f4f5fa,#0b0d14);--ink:light-dark(#141620,#eef0f8);--mute:light-dark(#5d6272,#9aa0b2);--card:light-dark(rgb(255 255 255/.72),rgb(22 25 36/.7));--line:light-dark(rgb(20 22 34/.08),rgb(255 255 255/.09));--soft:light-dark(#e9ebf2,#1b1f2d);--glow:light-dark(rgb(58 143 217/.16),rgb(255 255 255/.08));--grad:linear-gradient(90deg,#e0453a,#e8941a,#d9b80b,#4f9a2c,#1fa9bd,#3a8fd9,#7a3fbf,#e0453a);--shadow:0 18px 40px -22px light-dark(rgb(20 22 40/.35),rgb(0 0 0/.8))}
+:root{color-scheme:light dark;--bg:light-dark(#f4f5fa,#0b0d14);--ink:light-dark(#141620,#eef0f8);--mute:light-dark(#4c5163,#aab0c2);--card:light-dark(rgb(255 255 255/.72),rgb(22 25 36/.7));--line:light-dark(rgb(20 22 34/.08),rgb(255 255 255/.09));--soft:light-dark(#e9ebf2,#1b1f2d);--glow:light-dark(rgb(58 143 217/.16),rgb(255 255 255/.08));--grad:linear-gradient(90deg,#e0453a,#e8941a,#d9b80b,#4f9a2c,#1fa9bd,#3a8fd9,#7a3fbf,#e0453a);--shadow:0 18px 40px -22px light-dark(rgb(20 22 40/.35),rgb(0 0 0/.8))}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Plus Jakarta Sans",system-ui,sans-serif;overflow-x:clip;min-height:100vh}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.62 "Onest","Segoe UI",system-ui,sans-serif;font-optical-sizing:auto;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility;overflow-x:clip;min-height:100vh}
+/* Readable text in both languages: balanced headings, no lonely last words, real hyphenation for long Russian words */
+h1,h2,h3,#qtext,.match b,.rcard h2{text-wrap:balance}
+p,.lead,.whyt,.vc p,.cat p,.daily p,.rival p,.ach span{text-wrap:pretty}
+button,.tag,.chip,.rel button{overflow-wrap:anywhere}
+html[lang=ru] .desc p,html[lang=ru] .vc p,html[lang=ru] .whyt,html[lang=ru] .daily p,html[lang=ru] .rival p{hyphens:auto;-webkit-hyphens:auto}
+html[lang=ru] h1{font-size:clamp(34px,7.4vw,60px);letter-spacing:-.02em;line-height:1.06}
+html[lang=ru] h1.sm{font-size:clamp(28px,5.4vw,42px)}
+html[lang=ru] #qtext{font-size:clamp(20px,3.4vw,27px);letter-spacing:-.005em;line-height:1.32}
+html[lang=ru] .match b,html[lang=ru] .rcard h2{letter-spacing:-.015em;font-size:clamp(28px,5.6vw,44px)}
+html[lang=ru] .answers button{font-size:16px;line-height:1.4}
 .aura{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
 .aura i{position:absolute;width:55vmax;height:55vmax;border-radius:50%;filter:blur(90px);opacity:light-dark(.28,.22);animation:drift 24s ease-in-out infinite alternate}
 .aura i:nth-child(1){background:#3a8fd9;top:-22vmax;left:-18vmax}
@@ -131,7 +142,7 @@ a.btn.main{color:var(--bg)}
 #mapSvg{width:100%;height:100%;display:block}
 #mapSvg .dot{cursor:pointer;transition:r .15s,opacity .2s}
 #mapSvg .dot:hover{r:12}
-#mapSvg text{font:700 22px "Plus Jakarta Sans",system-ui,sans-serif;fill:var(--mute)}
+#mapSvg text{font:700 22px "Onest","Segoe UI",system-ui,sans-serif;fill:var(--mute)}
 #mapSvg .you{animation:youp 1.8s ease-in-out infinite;transform-origin:center;transform-box:fill-box}
 @keyframes youp{50%{transform:scale(1.6);opacity:.25}}
 .mtip{position:absolute;pointer-events:none;padding:6px 12px;border-radius:10px;background:var(--ink);color:var(--bg);font-size:13px;font-weight:700;white-space:nowrap;transform:translate(-50%,-140%);opacity:0;transition:opacity .15s}
@@ -279,13 +290,13 @@ a.btn.main{color:var(--bg)}
 .match small{display:block;color:var(--mute);font-weight:700;font-size:13px;letter-spacing:.02em}
 .match b{display:block;font-size:clamp(32px,6.5vw,50px);line-height:1.05;letter-spacing:-.03em;margin:6px 0 12px}
 .pct{display:inline-block;margin-left:8px;font-weight:800;font-size:13px;padding:4px 12px;border-radius:999px;background:var(--soft)}
-.desc{max-width:680px;margin:16px auto 0;color:var(--mute);text-align:left}.desc p{margin:0 0 12px}.desc p:last-child{margin:0}
+.desc{max-width:680px;margin:16px auto 0;color:color-mix(in srgb,var(--ink) 78%,transparent);text-align:left;font-size:16.5px;line-height:1.68}.desc p{margin:0 0 12px}.desc p:last-child{margin:0}
 .vgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px}
 .vc{padding:16px 18px;transition:transform .25s}.vc:hover{transform:translateY(-4px)}
-.vc small{display:flex;justify-content:space-between;gap:8px;color:var(--mute);font-weight:700;font-size:12.5px}
+.vc small{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 8px;color:var(--mute);font-weight:700;font-size:12.5px}.vc small>span:first-child{white-space:nowrap}.vc small .mk{margin-left:auto}
 .vc small{align-items:flex-start}.mk{flex:none;line-height:1.7;align-self:flex-start}
 .match .desc p{max-width:none;margin:0 0 12px}.match .desc p:last-child{margin:0}
-.vc b{display:block;font-size:19px;letter-spacing:-.01em;margin:6px 0 4px}
+.vc b{display:block;font-size:19px;letter-spacing:-.01em;line-height:1.25;margin:8px 0 6px}
 .vc p{margin:0;font-size:14px;color:var(--mute);line-height:1.5}
 .mk{font-style:normal;font-weight:800;font-size:11.5px;padding:1px 8px;border-radius:999px;color:#fff;white-space:nowrap}
 .mk.y{background:#178a3e}.mk.h{background:#c98a0c}.mk.n{background:#8d9199}
@@ -1684,7 +1695,7 @@ const STR = {
     valsLead:"Все ценности в каждой из 11 категорий. Ценности с точкой одного цвета относятся к одному семейству и засчитываются как половинное совпадение.",
     allTitle:"Все идеологии", searchPh:"Поиск идеологий…", close:"Закрыть",
     catOf:"Категория {a} из {b}", match:"совпадение {p}%", matchYou:"совпадение с вами {p}%",
-    same:"как у совпадения", similar:"похоже", different:"отличается",
+    same:"совпадает", similar:"похоже", different:"отличается",
     skipped:"Пропущено", notCounted:"Не учитывается в результатах.",
     noAnswers:"Пока нет ответов",
     noAnswersText:"Вы пропустили все категории, поэтому сравнивать не с чем. Пройдите тест заново и ответьте хотя бы на одну категорию.",
@@ -3856,11 +3867,12 @@ $('mapBack').onclick = () => ci >= CATEGORIES.length && answeredCount() ? render
 /* ---------------- SHARE CARD (drawn on a canvas) ---------------- */
 function rr(cx, x, y, w, h, r){ cx.beginPath(); cx.moveTo(x+r,y); cx.arcTo(x+w,y,x+w,y+h,r); cx.arcTo(x+w,y+h,x,y+h,r); cx.arcTo(x,y+h,x,y,r); cx.arcTo(x,y,x+w,y,r); cx.closePath(); }
 function pill(cx, x, y, text, bg, fg){
-  cx.font = '800 22px "Plus Jakarta Sans", system-ui, sans-serif';
+  cx.font = '800 22px "Onest", "Segoe UI", system-ui, sans-serif';
   const w = cx.measureText(text).width + 32; rr(cx, x, y, w, 40, 20); cx.fillStyle = bg; cx.fill();
   cx.fillStyle = fg || '#fff'; cx.fillText(text, x + 16, y + 28); return w;
 }
 async function makeShare(){
+  try { await document.fonts.load('800 30px "Onest"', 'АБВ abc'); await document.fonts.ready; } catch(e){}
   try { await document.fonts.ready; } catch(e){}
   const r = ranked(), top = r[0], col = TIERS[top.tier].c;
   const cv = document.createElement('canvas'); cv.width = 1200; cv.height = 630; const cx = cv.getContext('2d');
@@ -3869,19 +3881,19 @@ async function makeShare(){
   glow(120, 80, 520, '#3a8fd9'); glow(1150, 620, 560, '#e0453a'); glow(380, 420, 380, col.length === 7 ? col : '#7a3fbf');
   const hexes = ['#e0453a','#e8941a','#3fae5e','#1fa9bd','#3a8fd9','#7a3fbf'];
   hexes.forEach((c,k) => { const x = 74 + k*30, y = 66, s = 12; cx.beginPath(); for (let a = 0; a < 6; a++){ const an = Math.PI/3*a - Math.PI/2; cx[a ? 'lineTo' : 'moveTo'](x + s*Math.cos(an), y + s*Math.sin(an)); } cx.closePath(); cx.fillStyle = c; cx.fill(); });
-  cx.fillStyle = '#eef0f8'; cx.font = '800 30px "Plus Jakarta Sans", system-ui, sans-serif'; cx.fillText(t('title'), 260, 77);
-  cx.fillStyle = col; cx.font = '900 22px "Plus Jakarta Sans", system-ui, sans-serif'; cx.fillText(t('shareLabel'), 60, 160);
+  cx.fillStyle = '#eef0f8'; cx.font = '800 30px "Onest", "Segoe UI", system-ui, sans-serif'; cx.fillText(t('title'), 260, 77);
+  cx.fillStyle = col; cx.font = '900 22px "Onest", "Segoe UI", system-ui, sans-serif'; cx.fillText(t('shareLabel'), 60, 160);
   let fs = 72; const name = iName(top);
-  do { cx.font = `800 ${fs}px "Plus Jakarta Sans", system-ui, sans-serif`; fs -= 2; } while (cx.measureText(name).width > 540 && fs > 34);
+  do { cx.font = `800 ${fs}px "Onest", "Segoe UI", system-ui, sans-serif`; fs -= 2; } while (cx.measureText(name).width > 540 && fs > 34);
   const words = name.split(' '), lines = []; let line = '';
   for (const w of words){ const tl = line ? line + ' ' + w : w; if (cx.measureText(tl).width > 540 && line){ lines.push(line); line = w; } else line = tl; } lines.push(line);
   cx.fillStyle = '#ffffff'; lines.slice(0,2).forEach((l,k) => cx.fillText(l, 60, 235 + k*(fs+8)));
   let y = 235 + Math.min(lines.length,2)*(fs+8) + 10, x = 60;
   x += pill(cx, x, y, gName(top.g), IDEOLOGY_GROUPS[top.g]) + 10;
   pill(cx, x, y, '★'.repeat(top.tier+1) + ' ' + TIER_NAME[LANG][top.tier], col);
-  cx.fillStyle = '#eef0f8'; cx.font = '900 64px "Plus Jakarta Sans", system-ui, sans-serif'; cx.fillText(top.pct + '%', 60, y + 120);
+  cx.fillStyle = '#eef0f8'; cx.font = '900 64px "Onest", "Segoe UI", system-ui, sans-serif'; cx.fillText(top.pct + '%', 60, y + 120);
   const pw = cx.measureText(top.pct + '%').width;
-  cx.fillStyle = '#9aa0b2'; cx.font = '700 24px "Plus Jakarta Sans", system-ui, sans-serif'; cx.fillText(t('match', {p: top.pct}).replace(/\d+%/, '').trim(), 60 + pw + 16, y + 112);
+  cx.fillStyle = '#9aa0b2'; cx.font = '700 24px "Onest", "Segoe UI", system-ui, sans-serif'; cx.fillText(t('match', {p: top.pct}).replace(/\d+%/, '').trim(), 60 + pw + 16, y + 112);
   cx.fillText(t('collectionN', {f: foundCount(), n: IDEOS.length}), 60, 580);
   const fimg = new Image(); fimg.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(flagSVG(top, true));
   await new Promise(res => { fimg.onload = res; fimg.onerror = res; });
@@ -3889,19 +3901,19 @@ async function makeShare(){
   rr(cx, fx-5, fy-5, fw+10, fh+10, 14); cx.fillStyle = col; cx.fill();
   cx.save(); rr(cx, fx, fy, fw, fh, 10); cx.clip(); try { cx.drawImage(fimg, fx, fy, fw, fh); } catch(e){} cx.restore();
   rr(cx, 640, 40, 520, 550, 28); cx.fillStyle = 'rgba(255,255,255,.06)'; cx.fill(); cx.strokeStyle = 'rgba(255,255,255,.1)'; cx.lineWidth = 2; cx.stroke();
-  cx.fillStyle = '#9aa0b2'; cx.font = '900 18px "Plus Jakarta Sans", system-ui, sans-serif'; cx.fillText(t('shareVals'), 670, 82);
+  cx.fillStyle = '#9aa0b2'; cx.font = '900 18px "Onest", "Segoe UI", system-ui, sans-serif'; cx.fillText(t('shareVals'), 670, 82);
   CATEGORIES.forEach((c,k) => {
     const yy = 118 + k*43, u = answers[c.id];
     cx.fillStyle = CAT_COLOR[c.id]; cx.beginPath(); cx.arc(678, yy - 7, 7, 0, Math.PI*2); cx.fill();
-    cx.fillStyle = '#9aa0b2'; cx.font = '700 17px "Plus Jakarta Sans", system-ui, sans-serif'; cx.fillText(cName(c), 696, yy - 1);
+    cx.fillStyle = '#9aa0b2'; cx.font = '700 17px "Onest", "Segoe UI", system-ui, sans-serif'; cx.fillText(cName(c), 696, yy - 1);
     const room = 1135 - (696 + cx.measureText(cName(c)).width + 18);
-    cx.fillStyle = u && c.vals[u] ? '#ffffff' : '#6b7080'; cx.font = '800 19px "Plus Jakarta Sans", system-ui, sans-serif';
-    let v = u && c.vals[u] ? vName(c,u) : t('copySkipped'); let vf = 19; while (cx.measureText(v).width > room && vf > 14){ vf--; cx.font = `800 ${vf}px "Plus Jakarta Sans", system-ui, sans-serif`; }
+    cx.fillStyle = u && c.vals[u] ? '#ffffff' : '#6b7080'; cx.font = '800 19px "Onest", "Segoe UI", system-ui, sans-serif';
+    let v = u && c.vals[u] ? vName(c,u) : t('copySkipped'); let vf = 19; while (cx.measureText(v).width > room && vf > 14){ vf--; cx.font = `800 ${vf}px "Onest", "Segoe UI", system-ui, sans-serif`; }
     while (cx.measureText(v).width > room && v.length > 4) v = v.slice(0,-2) + '…';
     cx.textAlign = 'right'; cx.fillText(v, 1135, yy - 1); cx.textAlign = 'left';
   });
   const host = location.protocol.startsWith('http') && !/claude/.test(location.host) ? location.host + location.pathname.replace(/index\.html$/,'') : '';
-  if (host){ cx.fillStyle = '#6b7080'; cx.font = '700 18px "Plus Jakarta Sans", system-ui, sans-serif'; cx.fillText(host, 60, 610); }
+  if (host){ cx.fillStyle = '#6b7080'; cx.font = '700 18px "Onest", "Segoe UI", system-ui, sans-serif'; cx.fillText(host, 60, 610); }
   return cv;
 }
 $('shareBtn').onclick = async () => {
